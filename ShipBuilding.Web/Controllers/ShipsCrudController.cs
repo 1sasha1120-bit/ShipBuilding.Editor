@@ -1,10 +1,10 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using AutoMapper;
+using Microsoft.AspNetCore.Mvc;
 using ShipBuilding.Entities;
 using ShipBuilding.Repositories.Extensions;
 using ShipBuilding.Repositories.Interfaces;
-using ShipBuilding.Web.Models.Extensions;
+using ShipBuilding.Web.Controllers.Extensions;
 using ShipBuilding.Web.Models.ShipModels;
-using ShipBuilding.Web.Models.Ships;
 using static ShipBuilding.Settings.UiSettings;
 using static ShipBuilding.Web.Resources.WebMessages;
 
@@ -13,28 +13,30 @@ namespace ShipBuilding.Web.Controllers
     public class ShipsCrudController : Controller
     {
         private readonly IUnitOfWork _unitOfWork;
+        private readonly IMapper _mapper;
         private readonly IShipsRepository _repository;
         private readonly IEnumerable<Ship> _objects;
 
-        public ShipsCrudController(IUnitOfWork unitOfWork)
+        public ShipsCrudController(IUnitOfWork unitOfWork, IMapper mapper)
         {
             _unitOfWork = unitOfWork;
+            _mapper = mapper;
             _repository = _unitOfWork.ShipsRepository;
             _objects = _repository.GetAll();
         }
 
-
         // ---------------------------------------------------------------------------
 
         public IActionResult Index(ShipsFilter filter,
-            ShipsSortingInfo sortingInfo, string sortFieldName)
+            ShipsSortingInfo sortingInfo, string? sortFieldName)
         {
             filter ??= new();
             sortingInfo ??= new();
-            filter.ShipyardNamesList = _unitOfWork.CreateShipyardSelectList(filter.ShipyardName);
-            filter.TypeOfShipNamesList = _unitOfWork.CreateTypeOfShipSelectList(filter.TypeOfShipName);
-            ShipSelectionModel model = new(filter, sortingInfo, _objects, sortFieldName);
-            return View(model); 
+            filter.ShipyardSelectList = SelectListCreator.CreateShipyardSelectList(_unitOfWork, filter.ShipyardName);
+            filter.TypeOfShipSelectList = SelectListCreator.CreateTypeOfShipSelectList(_unitOfWork, filter.TypeOfShipName);
+            var data = _mapper.Map<List<ShipBrowsingModel>>(_objects);
+            var model = new ShipSelectionModel(filter, sortingInfo, data, sortFieldName);
+            return View(model);
         }
 
         // ---------------------------------------------------------------------------
@@ -42,13 +44,10 @@ namespace ShipBuilding.Web.Controllers
         [HttpGet]
         public IActionResult Details(int id)
         {
-            Ship ship = _repository.GetById(id);
-            if (ship == null)
-            {
-                return NotFound(); 
-            }
-            ShipEditingModel model = (ShipEditingModel)ship;
-            return View(model);
+            var obj = _repository.GetById(id);
+            if (obj == null) return NotFound();
+
+            return View(_mapper.Map<ShipEditingModel>(obj));
         }
 
         // ---------------------------------------------------------------------------
@@ -56,12 +55,8 @@ namespace ShipBuilding.Web.Controllers
         [HttpGet]
         public IActionResult Create()
         {
-            var model = new ShipEditingModel
-            {
-                ShipyardSelectList = _unitOfWork.CreateShipyardSelectList(),
-                TypeOfShipSelectList = _unitOfWork.CreateTypeOfShipSelectList(),
-                ProjectSelectList = _unitOfWork.CreateProjectSelectList()
-            };
+            var model = new ShipEditingModel();
+            FillSelectLists(model);
             return View(model);
         }
 
@@ -70,10 +65,7 @@ namespace ShipBuilding.Web.Controllers
         {
             if (ModelState.IsValid)
             {
-                var obj = model.ToShip(
-                            _unitOfWork.ShipyardsRepository.GetAll(),
-                            _unitOfWork.TypeOfShipsRepository.GetAll(),
-                            _unitOfWork.ShipProjectsRepository.GetAll());
+                var obj = _mapper.Map<Ship>(model);
                 if (!obj.CheckCreation(_unitOfWork, out string? message))
                 {
                     ModelState.AddModelError("", message!);
@@ -95,9 +87,7 @@ namespace ShipBuilding.Web.Controllers
                     }
                 }
             }
-            model.ShipyardSelectList = _unitOfWork.CreateShipyardSelectList(model.ShipyardName);
-            model.TypeOfShipSelectList = _unitOfWork.CreateTypeOfShipSelectList(model.TypeOfShipName);
-            model.ProjectSelectList = _unitOfWork.CreateProjectSelectList(model.ProjectName);
+            FillSelectLists(model);
             return View(model);
         }
 
@@ -106,28 +96,20 @@ namespace ShipBuilding.Web.Controllers
         [HttpGet]
         public IActionResult Edit(int id)
         {
-            Ship? ship = _repository.GetById(id);
-            if (ship == null)
-            {
-                return NotFound();
-            }
-            var model = (ShipEditingModel)ship;
-            model.ShipyardSelectList = _unitOfWork.CreateShipyardSelectList(model.ShipyardName);
-            model.TypeOfShipSelectList = _unitOfWork.CreateTypeOfShipSelectList(model.TypeOfShipName);
-            model.ProjectSelectList = _unitOfWork.CreateProjectSelectList(model.ProjectName);
+            var obj = _repository.GetById(id);
+            if (obj == null) return NotFound();
+
+            var model = _mapper.Map<ShipEditingModel>(obj);
+            FillSelectLists(model);
             return View(model);
         }
 
         [HttpPost]
         public IActionResult Edit(ShipEditingModel model)
         {
-            Ship? obj;
             if (ModelState.IsValid)
             {
-                obj = model.ToShip(
-                            _unitOfWork.ShipyardsRepository.GetAll(),
-                            _unitOfWork.TypeOfShipsRepository.GetAll(),
-                            _unitOfWork.ShipProjectsRepository.GetAll());
+                var obj = _mapper.Map<Ship>(model);
                 if (!obj.CheckUpdating(_unitOfWork, out string message))
                 {
                     ModelState.AddModelError("", message);
@@ -149,9 +131,7 @@ namespace ShipBuilding.Web.Controllers
                     }
                 }
             }
-            model.ShipyardSelectList = _unitOfWork.CreateShipyardSelectList(model.ShipyardName);
-            model.TypeOfShipSelectList = _unitOfWork.CreateTypeOfShipSelectList(model.TypeOfShipName);
-            model.ProjectSelectList = _unitOfWork.CreateProjectSelectList(model.ProjectName);
+            FillSelectLists(model);
             return View(model);
         }
 
@@ -160,31 +140,38 @@ namespace ShipBuilding.Web.Controllers
         [HttpGet]
         public IActionResult Delete(int id)
         {
-            Ship? obj = _objects.FirstOrDefault(e => e.Id == id);
-            if (obj == null)
-            {
-                return NotFound();
-            }
-            var model = obj.ToDeletingModel();
-            return View(model);
+            var obj = _objects.FirstOrDefault(e => e.Id == id);
+            if (obj == null) return NotFound();
+
+            return View(_mapper.Map<ShipEditingModel>(obj));
         }
 
-        [HttpPost]
+        [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken] // для захисту від CSRF-атак
-        public IActionResult Delete(ShipDeletingModel model)
+        public IActionResult DeleteConfirmed(int id)
         {
-            var obj = _objects.FirstOrDefault(e => e.Id == model.Id);
+            var obj = _objects.FirstOrDefault(e => e.Id == id);
             if (obj == null)
             {
-                TempData["message"] = NotFoundMessage(ShipCaption, model.Id);
+                TempData["message"] = NotFoundMessage(ShipCaption, id);
             }
             else
             {
-                _repository.Delete(model.Id);
+                _repository.Delete(id);
                 _unitOfWork.Save();
                 TempData["message"] = DeletedMessage(ShipCaption, obj.Key);
             }
             return RedirectToAction("Index");
+        }
+
+        // ---------------------------------------------------------------------------
+
+        // Списки для випадних меню форми з поточним вибором
+        private void FillSelectLists(ShipEditingModel model)
+        {
+            model.ShipyardSelectList = SelectListCreator.CreateShipyardSelectList(_unitOfWork, model.ShipyardName);
+            model.TypeOfShipSelectList = SelectListCreator.CreateTypeOfShipSelectList(_unitOfWork, model.TypeOfShipName);
+            model.ProjectSelectList = SelectListCreator.CreateProjectSelectList(_unitOfWork, model.ProjectName);
         }
     }
 }

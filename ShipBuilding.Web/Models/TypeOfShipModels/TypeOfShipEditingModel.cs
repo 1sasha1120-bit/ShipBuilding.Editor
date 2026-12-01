@@ -1,6 +1,4 @@
-﻿
-using Microsoft.AspNetCore.Mvc.Rendering;
-using ShipBuilding.Entities;
+﻿using Microsoft.AspNetCore.Mvc.Rendering;
 using System.ComponentModel.DataAnnotations;
 using static ShipBuilding.Settings.Limitation;
 using static ShipBuilding.Settings.UiSettings;
@@ -33,16 +31,5 @@ namespace ShipBuilding.Web.Models.TypeOfShipModels
 
         [ScaffoldColumn(false)]
         public SelectList? ParentSelectList { get; set; }
-
-        public static explicit operator TypeOfShipEditingModel(TypeOfShip obj) =>
-            new TypeOfShipEditingModel
-            {
-                Id          = obj.Id,
-                Name        = obj.Name,
-                TypeCode    = obj.TypeCode,
-                ParentName  = obj.Parent?.Name,
-                Description = obj.Description
-            };
     }
 }
-

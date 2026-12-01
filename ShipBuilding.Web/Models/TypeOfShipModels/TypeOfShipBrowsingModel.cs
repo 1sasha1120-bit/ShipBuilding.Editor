@@ -16,11 +16,7 @@ namespace ShipBuilding.Web.Models.TypeOfShipModels
         [Display(Name = ParentCaption)]
         public string? ParentName { get; set; }
 
-        //[Display(Name = DescriptionCaption)]
-        //public string? Description { get; set; }
-
-        // ----------------------------------------------------
-
+        // Місце в ієрархії (заповнює TreeBuilder)
         public int Depth { get; set; }
         public List<TypeOfShipBrowsingModel> Children { get; set; } = [];
         public bool HasChildren => Children.Count > 0;

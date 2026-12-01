@@ -1,4 +1,4 @@
-@model ShipBuilding.Web.Models.TypeOfShipModels.TypeOfShipSelectionModel
+@model TypeOfShipSelectionModel
 @{ ViewData["Title"] = TypeOfShipsHeader; }
 
 @section Styles {
@@ -37,9 +37,9 @@
             <table class="table table-hover mb-0">
                 <thead class="table-light">
                     <tr>
-                        <th>@Html.DisplayNameFor(m => m.SelectedObject.Name)</th>
-                        <th>@Html.DisplayNameFor(m => m.SelectedObject.TypeCode)</th>
-                        <th>@Html.DisplayNameFor(m => m.SelectedObject.ParentName)</th>
+                        <th>@NameCaption</th>
+                        <th>@TypeCodeCaption</th>
+                        <th>@ParentCaption</th>
                         <th class="col-actions-160"></th>
                     </tr>
                 </thead>

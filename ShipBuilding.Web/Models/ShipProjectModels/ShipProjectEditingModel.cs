@@ -1,5 +1,4 @@
 ﻿using Microsoft.AspNetCore.Mvc.Rendering;
-using ShipBuilding.Entities;
 using System.ComponentModel.DataAnnotations;
 using static ShipBuilding.Settings.Limitation;
 using static ShipBuilding.Settings.UiSettings;
@@ -39,16 +38,5 @@ namespace ShipBuilding.Web.Models.ShipProjectModels
 
         [ScaffoldColumn(false)]
         public SelectList? ShipyardSelectList { get; set; }
-
-        public static explicit operator ShipProjectEditingModel(ShipProject obj) =>
-            new ShipProjectEditingModel
-            {
-                Id = obj.Id,
-                Name = obj.Name,
-                ProjectCode = obj.ProjectCode,
-                Description = obj.Description,
-                Budget = obj.Budget,
-                ShipyardName = obj.Shipyard?.Name
-            };
     }
 }

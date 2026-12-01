@@ -1,7 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc.Rendering;
 using System.ComponentModel.DataAnnotations;
-using ShipBuilding.Entities;
-using ShipBuilding.Types;
 using static ShipBuilding.Settings.UiSettings;
 
 namespace ShipBuilding.Web.Models.ShipModels
@@ -28,12 +26,12 @@ namespace ShipBuilding.Web.Models.ShipModels
         public string? ShipyardName { get; set; }
 
         [ScaffoldColumn(false)]
-        public SelectList? ShipyardNamesList { get; set; }
+        public SelectList? ShipyardSelectList { get; set; }
 
         [Display(Name = TypeOfShipCaption)]
         public string? TypeOfShipName { get; set; }
 
         [ScaffoldColumn(false)]
-        public SelectList? TypeOfShipNamesList { get; set; }
+        public SelectList? TypeOfShipSelectList { get; set; }
     }
 }

@@ -1,5 +1,4 @@
-﻿using ShipBuilding.Entities;
-using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel.DataAnnotations;
 using static ShipBuilding.Settings.Limitation;
 using static ShipBuilding.Settings.UiSettings;
 using static ShipBuilding.Web.Resources.WebMessages;
@@ -36,17 +35,5 @@ namespace ShipBuilding.Web.Models.ShipyardModels
         [Range(0, double.MaxValue,
             ErrorMessage = NonNegativeMessage)]
         public double? CapacityPerYear { get; set; }
-
-        public static explicit operator ShipyardEditingModel(Shipyard obj) =>
-            new ShipyardEditingModel
-            {
-                Id              = obj.Id,
-                Name            = obj.Name,
-                CountryName     = obj.CountryName,
-                YearOfFounded   = obj.YearOfFounded,
-                NumberOfDocks   = obj.NumberOfDocks,
-                CapacityPerYear = obj.CapacityPerYear
-            };
     }
 }
-

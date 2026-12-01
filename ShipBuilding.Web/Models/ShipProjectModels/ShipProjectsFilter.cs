@@ -17,6 +17,7 @@ namespace ShipBuilding.Web.Models.ShipProjectModels
         [Display(Name = ShipyardCaption)]
         public string? ShipyardName { get; set; }
 
-        public SelectList? ShipyardNamesList { get; set; }
+        [ScaffoldColumn(false)]
+        public SelectList? ShipyardSelectList { get; set; }
     }
 }

@@ -2,21 +2,21 @@
 using ShipBuilding.Entities;
 using ShipBuilding.Repositories.Interfaces;
 
-namespace ShipBuilding.Web.Models.Extensions
+namespace ShipBuilding.Web.Controllers.Extensions
 {
-    public static class SelectListMethods
+    public static class SelectListCreator
     {
-        public static SelectList CreateShipyardSelectList(this IUnitOfWork unitOfWork,
+        public static SelectList CreateShipyardSelectList(IUnitOfWork unitOfWork,
             string? selectedValue = "") =>
             CreateNameSelectList(unitOfWork.ShipyardsRepository.GetAll().Select(e => e.Name),
                 selectedValue);
 
-        public static SelectList CreateTypeOfShipSelectList(this IUnitOfWork unitOfWork,
+        public static SelectList CreateTypeOfShipSelectList(IUnitOfWork unitOfWork,
             string? selectedValue = "") =>
             CreateNameSelectList(unitOfWork.TypeOfShipsRepository.GetAll().Select(e => e.Name),
                 selectedValue);
 
-        public static SelectList CreateProjectSelectList(this IUnitOfWork unitOfWork,
+        public static SelectList CreateProjectSelectList(IUnitOfWork unitOfWork,
             string? selectedValue = "") =>
             CreateNameSelectList(unitOfWork.ShipProjectsRepository.GetAll().Select(e => e.Name),
                 selectedValue);
@@ -25,7 +25,7 @@ namespace ShipBuilding.Web.Models.Extensions
         /// Список можливих батьківських типів суден. Якщо задано excludeId,
         /// з нього виключаються цей тип та всі його нащадки (щоб уникнути циклів).
         /// </summary>
-        public static SelectList CreateParentSelectList(this IEnumerable<TypeOfShip> typesOfShips,
+        public static SelectList CreateParentSelectList(IEnumerable<TypeOfShip> typesOfShips,
             string? selectedValue = "", int? excludeId = null)
         {
             IEnumerable<TypeOfShip> candidates = typesOfShips;

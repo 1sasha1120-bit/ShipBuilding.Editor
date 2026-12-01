@@ -14,6 +14,9 @@ namespace ShipBuilding.Web
 
             builder.Services.AddControllersWithViews();
 
+            // Профілі (Models/*/…Profile) і резолвери (Infrastructure/Mapping) знаходяться в цій збірці
+            builder.Services.AddAutoMapper(cfg => { }, typeof(Program));
+
             var app = builder.Build();
 
             if (!app.Environment.IsDevelopment())

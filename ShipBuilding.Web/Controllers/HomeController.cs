@@ -1,11 +1,12 @@
+using AutoMapper;
 using Microsoft.AspNetCore.Mvc;
 using ShipBuilding.Repositories.Interfaces;
 using ShipBuilding.Web.Infrastructure;
 using ShipBuilding.Web.Infrastructure.Paging;
 using ShipBuilding.Web.Models;
+using ShipBuilding.Web.Models.ShipModels;
 using ShipBuilding.Web.Models.ShipProjectModels;
 using ShipBuilding.Web.Models.ShipyardModels;
-using ShipBuilding.Web.Models.Ships;
 using System.Diagnostics;
 
 namespace ShipBuilding.Web.Controllers
@@ -14,11 +15,14 @@ namespace ShipBuilding.Web.Controllers
     {
         private readonly IStatisticsRepository _statisticsRepository;
         private readonly IUnitOfWork _unitOfWork;
+        private readonly IMapper _mapper;
 
-        public HomeController(IStatisticsRepository statisticsRepository, IUnitOfWork unitOfWork)
+        public HomeController(IStatisticsRepository statisticsRepository, IUnitOfWork unitOfWork,
+            IMapper mapper)
         {
             _statisticsRepository = statisticsRepository;
             _unitOfWork = unitOfWork;
+            _mapper = mapper;
         }
 
         public IActionResult Index()
@@ -29,15 +33,14 @@ namespace ShipBuilding.Web.Controllers
         public IActionResult TypeOfShips(int page = 1)
         {
             // Плоский список у порядку ієрархії: батьківський тип, за ним його підтипи
-            var model = TreeBuilder.BuildFlatList(_unitOfWork.TypeOfShipsRepository.GetAll())
+            var model = TreeBuilder.BuildFlatList(_unitOfWork.TypeOfShipsRepository.GetAll(), _mapper)
                 .ToPagedList(page);
             return View(model);
         }
 
         public IActionResult Shipyards(int page = 1)
         {
-            var model = _unitOfWork.ShipyardsRepository.GetAll()
-                .Select(e => (ShipyardBrowsingModel)e)
+            var model = _mapper.Map<List<ShipyardBrowsingModel>>(_unitOfWork.ShipyardsRepository.GetAll())
                 .OrderBy(e => e.Name)
                 .ToPagedList(page);
             return View(model);
@@ -45,8 +48,7 @@ namespace ShipBuilding.Web.Controllers
 
         public IActionResult ShipProjects(int page = 1)
         {
-            var model = _unitOfWork.ShipProjectsRepository.GetAll()
-                .Select(e => (ShipProjectBrowsingModel)e)
+            var model = _mapper.Map<List<ShipProjectBrowsingModel>>(_unitOfWork.ShipProjectsRepository.GetAll())
                 .OrderBy(e => e.Name)
                 .ToPagedList(page);
             return View(model);
@@ -54,8 +56,7 @@ namespace ShipBuilding.Web.Controllers
 
         public IActionResult Ships(int page = 1)
         {
-            var model = _unitOfWork.ShipsRepository.GetAll()
-                .Select(e => (ShipBrowsingModel)e)
+            var model = _mapper.Map<List<ShipBrowsingModel>>(_unitOfWork.ShipsRepository.GetAll())
                 //.OrderBy(e => e.Name)
                 .ToPagedList(page);
             return View(model);

@@ -1,8 +1,8 @@
+using AutoMapper;
 using Microsoft.AspNetCore.Mvc;
 using ShipBuilding.Entities;
 using ShipBuilding.Repositories.Extensions;
 using ShipBuilding.Repositories.Interfaces;
-using ShipBuilding.Web.Models.Extensions;
 using ShipBuilding.Web.Models.ShipyardModels;
 using static ShipBuilding.Settings.UiSettings;
 using static ShipBuilding.Web.Resources.WebMessages;
@@ -12,12 +12,14 @@ namespace ShipBuilding.Web.Controllers
     public class ShipyardsCrudController : Controller
     {
         private readonly IUnitOfWork _unitOfWork;
+        private readonly IMapper _mapper;
         private readonly IShipyardsRepository _repository;
         private readonly IEnumerable<Shipyard> _objects;
 
-        public ShipyardsCrudController(IUnitOfWork unitOfWork)
+        public ShipyardsCrudController(IUnitOfWork unitOfWork, IMapper mapper)
         {
             _unitOfWork = unitOfWork;
+            _mapper = mapper;
             _repository = _unitOfWork.ShipyardsRepository;
             _objects = _repository.GetAll();
         }
@@ -29,7 +31,8 @@ namespace ShipBuilding.Web.Controllers
         {
             filter      ??= new();
             sortingInfo ??= new();
-            var model = new ShipyardSelectionModel(filter, sortingInfo, _objects, sortFieldName);
+            var data = _mapper.Map<List<ShipyardBrowsingModel>>(_objects);
+            var model = new ShipyardSelectionModel(filter, sortingInfo, data, sortFieldName);
             return View(model);
         }
 
@@ -41,7 +44,7 @@ namespace ShipBuilding.Web.Controllers
             var obj = _repository.GetById(id);
             if (obj == null) return NotFound();
 
-            return View((ShipyardEditingModel)obj);
+            return View(_mapper.Map<ShipyardEditingModel>(obj));
         }
 
         // ---------------------------------------------------------------------------
@@ -54,7 +57,7 @@ namespace ShipBuilding.Web.Controllers
         {
             if (ModelState.IsValid)
             {
-                var obj = model.ToShipyard();
+                var obj = _mapper.Map<Shipyard>(model);
                 if (!obj.CheckCreation(_unitOfWork, out string? message))
                 {
                     ModelState.AddModelError("", message!);
@@ -85,7 +88,7 @@ namespace ShipBuilding.Web.Controllers
         {
             var obj = _repository.GetById(id);
             if (obj == null) return NotFound();
-            return View((ShipyardEditingModel)obj);
+            return View(_mapper.Map<ShipyardEditingModel>(obj));
         }
 
         [HttpPost]
@@ -93,7 +96,7 @@ namespace ShipBuilding.Web.Controllers
         {
             if (ModelState.IsValid)
             {
-                var obj = model.ToShipyard();
+                var obj = _mapper.Map<Shipyard>(model);
                 if (!obj.CheckUpdating(_unitOfWork, out string? message))
                 {
                     ModelState.AddModelError("", message!);
@@ -124,26 +127,26 @@ namespace ShipBuilding.Web.Controllers
         {
             var obj = _objects.FirstOrDefault(e => e.Id == id);
             if (obj == null) return NotFound();
-            return View(obj.ToDeletingModel());
+            return View(_mapper.Map<ShipyardEditingModel>(obj));
         }
 
-        [HttpPost]
+        [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
-        public ActionResult Delete(ShipyardDeletingModel model)
+        public ActionResult DeleteConfirmed(int id)
         {
-            var obj = _objects.FirstOrDefault(e => e.Id == model.Id);
+            var obj = _objects.FirstOrDefault(e => e.Id == id);
             if (obj == null)
             {
-                TempData["message"] = NotFoundMessage(ShipyardCaption, model.Id);
+                TempData["message"] = NotFoundMessage(ShipyardCaption, id);
             }
             else
             {
                 if (!obj.CheckDeleting(_unitOfWork, out string? message))
                 {
                     TempData["error"] = message;
-                    return RedirectToAction("Delete", new { id = model.Id });
+                    return RedirectToAction("Delete", new { id });
                 }
-                _repository.Delete(model.Id);
+                _repository.Delete(id);
                 _unitOfWork.Save();
                 TempData["message"] = DeletedMessage(ShipyardCaption, obj.Key);
             }
