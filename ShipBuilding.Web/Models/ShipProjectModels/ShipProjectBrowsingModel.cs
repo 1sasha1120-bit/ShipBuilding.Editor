@@ -1,7 +1,6 @@
 ﻿using ShipBuilding.Entities;
 using System.ComponentModel.DataAnnotations;
 using static ShipBuilding.Settings.UiSettings;
-using static ShipBuilding.Web.Resources.WebTexts;
 
 namespace ShipBuilding.Web.Models.ShipProjectModels
 {
@@ -18,7 +17,7 @@ namespace ShipBuilding.Web.Models.ShipProjectModels
         [Display(Name = ShipyardCaption)]
         public string? ShipyardName { get; set; }
 
-        [Display(Name = BudgetUsdCaption)]
+        [Display(Name = BudgetCaption)]
         [DataType(DataType.Currency)]
         public decimal? Budget { get; set; }
 

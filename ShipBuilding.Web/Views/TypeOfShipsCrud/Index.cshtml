@@ -54,7 +54,7 @@
                                 @if (!string.IsNullOrWhiteSpace(item.TypeCode))
                                 {<span class="tree-code">@item.TypeCode</span>}
                             </td>
-                            <td>@(item.ParentName ?? "—")</td>
+                            <td>@(item.ParentName ?? EmptyValue)</td>
                             <td>
                                 <partial name="_RowActions" model="item.Id" />
                             </td>
@@ -93,7 +93,7 @@ else
             @if (!Model.TreeData.Any())
             {
                 <p class="text-muted text-center py-4">
-                    @NoTypesOfShipsMessage <a asp-action="Create">@CreateFirstCaption</a>
+                    @NoRecordsMessage <a asp-action="Create">@CreateFirstCaption</a>
                 </p>
             }
         </div>

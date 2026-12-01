@@ -1,5 +1,5 @@
 @model ShipBuilding.Web.Models.TypeOfShipModels.TypeOfShipDeletingModel
-@{ ViewData["Title"] = TypeOfShipDeleteTitle; }
+@{ ViewData["Title"] = DeleteTypeOfShipHeader; }
 
 @section Styles {
     <link rel="stylesheet" href="~/css/entity.css" asp-append-version="true" />
@@ -32,11 +32,11 @@
             <div class="detail-value">
                 @if (!string.IsNullOrWhiteSpace(Model.TypeCode))
                 { <span class="field-badge">@Model.TypeCode</span> }
-                else { <span class="text-muted">—</span> }
+                else { <span class="text-muted">@EmptyValue</span> }
             </div>
 
             <div class="detail-label">@ParentCaption</div>
-            <div class="detail-value">@(string.IsNullOrWhiteSpace(Model.ParentName) ? "—" : Model.ParentName)</div>
+            <div class="detail-value">@(string.IsNullOrWhiteSpace(Model.ParentName) ? EmptyValue : Model.ParentName)</div>
         </div>
 
         <form asp-action="Delete">

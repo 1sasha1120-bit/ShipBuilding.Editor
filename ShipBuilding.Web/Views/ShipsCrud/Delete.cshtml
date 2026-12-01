@@ -1,5 +1,5 @@
 @model ShipBuilding.Web.Models.Ships.ShipDeletingModel
-@{ ViewData["Title"] = ShipDeleteTitle; }
+@{ ViewData["Title"] = DeleteShipHeader; }
 
 @section Styles {
     <link rel="stylesheet" href="~/css/entity.css" asp-append-version="true" />
@@ -24,20 +24,20 @@
             <div class="detail-value">
                 @if (!string.IsNullOrWhiteSpace(Model.RegistrationNumber))
                 { <span class="field-badge">@Model.RegistrationNumber</span> }
-                else { <span class="text-muted">—</span> }
+                else { <span class="text-muted">@EmptyValue</span> }
             </div>
 
             <div class="detail-label">@LaunchDateCaption</div>
-            <div class="detail-value">@(Model.LaunchDate?.ToString("dd.MM.yyyy") ?? "—")</div>
+            <div class="detail-value">@(Model.LaunchDate?.ToString("dd.MM.yyyy") ?? EmptyValue)</div>
 
             <div class="detail-label">@ShipyardCaption</div>
-            <div class="detail-value">@(Model.ShipyardName ?? "—")</div>
+            <div class="detail-value">@(Model.ShipyardName ?? EmptyValue)</div>
 
             <div class="detail-label">@TypeOfShipCaption</div>
-            <div class="detail-value">@(Model.TypeOfShipName ?? "—")</div>
+            <div class="detail-value">@(Model.TypeOfShipName ?? EmptyValue)</div>
 
             <div class="detail-label">@ProjectCaption</div>
-            <div class="detail-value">@(Model.ProjectName ?? "—")</div>
+            <div class="detail-value">@(Model.ProjectName ?? EmptyValue)</div>
         </div>
 
         <form asp-action="Delete">

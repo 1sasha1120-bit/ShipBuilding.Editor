@@ -31,9 +31,9 @@
                         <td>
                             @if (!string.IsNullOrWhiteSpace(item.TypeCode))
                             { <span class="field-badge">@item.TypeCode</span> }
-                            else { <span class="text-muted">—</span> }
+                            else { <span class="text-muted">@EmptyValue</span> }
                         </td>
-                        <td>@(item.ParentName ?? "—")</td>
+                        <td>@(item.ParentName ?? EmptyValue)</td>
                     </tr>
                 }
                 @if (Model.Items.Count == 0)

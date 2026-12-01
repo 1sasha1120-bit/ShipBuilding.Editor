@@ -3,7 +3,6 @@ using ShipBuilding.Entities;
 using System.ComponentModel.DataAnnotations;
 using static ShipBuilding.Settings.Limitation;
 using static ShipBuilding.Settings.UiSettings;
-using static ShipBuilding.Web.Resources.WebTexts;
 using static ShipBuilding.Web.Resources.WebMessages;
 
 namespace ShipBuilding.Web.Models.ShipProjectModels
@@ -28,7 +27,7 @@ namespace ShipBuilding.Web.Models.ShipProjectModels
         [StringLength(DescriptionMaxLength, MinimumLength = 0)]
         public string? Description { get; set; }
 
-        [Display(Name = BudgetUsdCaption)]
+        [Display(Name = BudgetCaption)]
         [Range(0, (double)decimal.MaxValue,
             ErrorMessage = NonNegativeMessage)]
         [DataType(DataType.Currency)]

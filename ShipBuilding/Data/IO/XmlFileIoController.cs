@@ -7,7 +7,7 @@ using ShipBuilding.Data.IO.Interfaces;
 using System.Linq;
 using System.Xml;
 using ShipBuilding.Types;
-using static ShipBuilding.Settings.UiSettings;
+using static ShipBuilding.Settings.XmlSettings;
 
 namespace ShipBuilding.Data.IO
 {

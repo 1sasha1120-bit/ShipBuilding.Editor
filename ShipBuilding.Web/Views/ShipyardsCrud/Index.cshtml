@@ -27,7 +27,7 @@
             <thead class="table-light">
                 <tr>
                     <th><a asp-action="Index" asp-route-filter="@Model.Filter" asp-route-NameOrder="@Model.SortingInfo.NameOrder" asp-route-sortFieldName="Name" class="text-decoration-none text-dark fw-bold">@NameCaption <i class="bi bi-arrow-down-up"></i></a></th>
-                    <th><a asp-action="Index" asp-route-filter="@Model.Filter" asp-route-CountryNameOrder="@Model.SortingInfo.CountryNameOrder" asp-route-sortFieldName="CountryName" class="text-decoration-none text-dark fw-bold">@CountryCaption <i class="bi bi-arrow-down-up"></i></a></th>
+                    <th><a asp-action="Index" asp-route-filter="@Model.Filter" asp-route-CountryNameOrder="@Model.SortingInfo.CountryNameOrder" asp-route-sortFieldName="CountryName" class="text-decoration-none text-dark fw-bold">@CountryNameCaption <i class="bi bi-arrow-down-up"></i></a></th>
                     <th><a asp-action="Index" asp-route-filter="@Model.Filter" asp-route-YearOfFoundedOrder="@Model.SortingInfo.YearOfFoundedOrder" asp-route-sortFieldName="YearOfFounded" class="text-decoration-none text-dark fw-bold">@YearOfFoundedCaption <i class="bi bi-arrow-down-up"></i></a></th>
                     <th><a asp-action="Index" asp-route-filter="@Model.Filter" asp-route-NumberOfDocksOrder="@Model.SortingInfo.NumberOfDocksOrder" asp-route-sortFieldName="NumberOfDocks" class="text-decoration-none text-dark fw-bold">@NumberOfDocksCaption <i class="bi bi-arrow-down-up"></i></a></th>
                     <th><a asp-action="Index" asp-route-filter="@Model.Filter" asp-route-CapacityPerYearOrder="@Model.SortingInfo.CapacityPerYearOrder" asp-route-sortFieldName="CapacityPerYear" class="text-decoration-none text-dark fw-bold">@CapacityPerYearCaption <i class="bi bi-arrow-down-up"></i></a></th>
@@ -39,10 +39,10 @@
                 {
                     <tr>
                         <td class="fw-500">@item.Name</td>
-                        <td>@(item.CountryName ?? "—")</td>
-                        <td>@(item.YearOfFounded?.ToString() ?? "—")</td>
-                        <td>@(item.NumberOfDocks?.ToString() ?? "—")</td>
-                        <td>@(item.CapacityPerYear.HasValue ? item.CapacityPerYear.Value.ToString("N0") + " " + TonnesUnit : "—")</td>
+                        <td>@(item.CountryName ?? EmptyValue)</td>
+                        <td>@(item.YearOfFounded?.ToString() ?? EmptyValue)</td>
+                        <td>@(item.NumberOfDocks?.ToString() ?? EmptyValue)</td>
+                        <td>@(item.CapacityPerYear.HasValue ? item.CapacityPerYear.Value.ToString("N0") : EmptyValue)</td>
                         <td>
                             <partial name="_RowActions" model="item.Id" />
                         </td>

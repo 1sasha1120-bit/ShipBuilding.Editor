@@ -1,5 +1,5 @@
 @model ShipBuilding.Web.Models.ShipyardModels.ShipyardDeletingModel
-@{ ViewData["Title"] = ShipyardDeleteTitle; }
+@{ ViewData["Title"] = DeleteShipyardHeader; }
 
 @section Styles {
     <link rel="stylesheet" href="~/css/entity.css" asp-append-version="true" />
@@ -25,14 +25,14 @@
         <div class="detail-grid">
             <div class="detail-label">@NameCaption</div>
             <div class="detail-value">@Model.Name</div>
-            <div class="detail-label">@CountryCaption</div>
-            <div class="detail-value">@(Model.CountryName ?? "—")</div>
+            <div class="detail-label">@CountryNameCaption</div>
+            <div class="detail-value">@(Model.CountryName ?? EmptyValue)</div>
             <div class="detail-label">@YearOfFoundedCaption</div>
-            <div class="detail-value">@(Model.YearOfFounded?.ToString() ?? "—")</div>
+            <div class="detail-value">@(Model.YearOfFounded?.ToString() ?? EmptyValue)</div>
             <div class="detail-label">@NumberOfDocksCaption</div>
-            <div class="detail-value">@(Model.NumberOfDocks?.ToString() ?? "—")</div>
+            <div class="detail-value">@(Model.NumberOfDocks?.ToString() ?? EmptyValue)</div>
             <div class="detail-label">@CapacityPerYearCaption</div>
-            <div class="detail-value">@(Model.CapacityPerYear?.ToString() ?? "—")</div>
+            <div class="detail-value">@(Model.CapacityPerYear?.ToString() ?? EmptyValue)</div>
         </div>
 
         <form asp-action="Delete">

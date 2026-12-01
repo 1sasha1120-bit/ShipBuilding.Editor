@@ -41,9 +41,9 @@
                         <td>
                             @if (!string.IsNullOrWhiteSpace(item.ProjectCode))
                             { <span class="field-badge">@item.ProjectCode</span> }
-                            else { <span class="text-muted">—</span> }
+                            else { <span class="text-muted">@EmptyValue</span> }
                         </td>
-                        <td>@(item.ShipyardName ?? "—")</td>
+                        <td>@(item.ShipyardName ?? EmptyValue)</td>
                         <td>@item.Budget?.ToString("C", new System.Globalization.CultureInfo("en-US"))</td>
                         <td>
                             <partial name="_RowActions" model="item.Id" />
@@ -53,7 +53,7 @@
                 @if (!Model.FilteredData.Any())
                 {
                     <tr>
-                        <td colspan="5" class="text-center text-muted py-4">@NoProjectsFoundMessage</td>
+                        <td colspan="5" class="text-center text-muted py-4">@NothingFoundMessage</td>
                     </tr>
                 }
             </tbody>

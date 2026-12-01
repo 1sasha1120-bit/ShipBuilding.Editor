@@ -1,5 +1,4 @@
 using ShipBuilding.Statistics.Dashboard;
-using ShipBuilding.Statistics.DataQuality;
 
 namespace ShipBuilding.Repositories.Interfaces
 {
@@ -9,9 +8,5 @@ namespace ShipBuilding.Repositories.Interfaces
     public interface IStatisticsRepository
     {
         DashboardModel GetDashboard();
-
-        IReadOnlyDictionary<EntityKind, int> GetEntityCounts();
-
-        IReadOnlyList<IncompleteRecord> GetIncompleteRecords();
     }
 }

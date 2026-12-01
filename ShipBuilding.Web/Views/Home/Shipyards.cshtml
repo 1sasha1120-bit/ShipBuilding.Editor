@@ -30,15 +30,15 @@
                 {
                     <tr>
                         <td class="fw-medium">@item.Name</td>
-                        <td>@(item.CountryName ?? "—")</td>
-                        <td>@(item.YearOfFounded?.ToString() ?? "—")</td>
-                        <td>@(item.NumberOfDocks?.ToString() ?? "—")</td>
-                        <td>@(item.CapacityPerYear.HasValue ? item.CapacityPerYear.Value.ToString("N0") + " " + TonnesUnit : "—")</td>
+                        <td>@(item.CountryName ?? EmptyValue)</td>
+                        <td>@(item.YearOfFounded?.ToString() ?? EmptyValue)</td>
+                        <td>@(item.NumberOfDocks?.ToString() ?? EmptyValue)</td>
+                        <td>@(item.CapacityPerYear.HasValue ? item.CapacityPerYear.Value.ToString("N0") : EmptyValue)</td>
                     </tr>
                 }
                 @if (Model.Items.Count == 0)
                 {
-                    <tr><td colspan="5" class="text-center text-muted py-4">@NoShipyardsMessage</td></tr>
+                    <tr><td colspan="5" class="text-center text-muted py-4">@NoRecordsMessage</td></tr>
                 }
             </tbody>
         </table>

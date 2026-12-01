@@ -13,8 +13,8 @@
             $" та номером \"{number}\"";
 
         public static string HierarchyCycleMessage(string entityCaption) =>
-            $"Помилка: неможливо призначити батьківський {entityCaption.ToLower()}, " +
-            "оскільки він є самим вузлом або його нащадком (цикл у ієрархії)";
+            $"Помилка: неможливо призначити {ParentCaption.ToLower()}, " +
+            $"оскільки це сам {entityCaption.ToLower()} або його підтип (цикл в ієрархії)";
 
         public static string DeletingForbiddenMessage(string entityCaption, string? key,
             string dependentHeader) =>

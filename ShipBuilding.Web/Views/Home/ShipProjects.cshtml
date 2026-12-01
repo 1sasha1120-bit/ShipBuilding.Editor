@@ -38,16 +38,16 @@
                         <td>
                             @if (!string.IsNullOrWhiteSpace(item.ProjectCode))
                             { <span class="field-badge">@item.ProjectCode</span> }
-                            else { <span class="text-muted">—</span> }
+                            else { <span class="text-muted">@EmptyValue</span> }
                         </td>
-                        <td>@(item.ShipyardName ?? "—")</td>
-                        <td class="text-end text-nowrap">@(item.Budget.HasValue ? Money(item.Budget.Value) : "—")</td>
-                        <td class="text-muted small">@(item.Description ?? "—")</td>
+                        <td>@(item.ShipyardName ?? EmptyValue)</td>
+                        <td class="text-end text-nowrap">@(item.Budget.HasValue ? Money(item.Budget.Value) : EmptyValue)</td>
+                        <td class="text-muted small">@(item.Description ?? EmptyValue)</td>
                     </tr>
                 }
                 @if (Model.Items.Count == 0)
                 {
-                    <tr><td colspan="5" class="text-center text-muted py-4">@NoProjectsFoundMessage</td></tr>
+                    <tr><td colspan="5" class="text-center text-muted py-4">@NoRecordsMessage</td></tr>
                 }
             </tbody>
         </table>

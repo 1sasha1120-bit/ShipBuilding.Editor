@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Mvc;
 using ShipBuilding.Repositories.Interfaces;
 using ShipBuilding.Web.Infrastructure;
 using ShipBuilding.Web.Infrastructure.Paging;
+using ShipBuilding.Web.Models;
 using ShipBuilding.Web.Models.ShipProjectModels;
 using ShipBuilding.Web.Models.ShipyardModels;
 using ShipBuilding.Web.Models.Ships;
@@ -58,6 +59,13 @@ namespace ShipBuilding.Web.Controllers
                 //.OrderBy(e => e.Name)
                 .ToPagedList(page);
             return View(model);
+        }
+
+        // Сторінка необроблених помилок поза режимом розробки (див. UseExceptionHandler у Program.cs)
+        [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
+        public IActionResult Error()
+        {
+            return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
         }
     }
 }

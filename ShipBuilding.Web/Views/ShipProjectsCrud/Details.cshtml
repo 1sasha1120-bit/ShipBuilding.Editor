@@ -1,6 +1,6 @@
 @using System.Globalization
 @model ShipBuilding.Web.Models.ShipProjectModels.ShipProjectEditingModel
-@{ ViewData["Title"] = ProjectDetailsTitle; }
+@{ ViewData["Title"] = Model.Name; }
 
 @section Styles {
     <link rel="stylesheet" href="~/css/entity.css" asp-append-version="true" />
@@ -23,17 +23,17 @@
             <div class="detail-value">
                 @if (!string.IsNullOrWhiteSpace(Model.ProjectCode))
                 { <span class="field-badge">@Model.ProjectCode</span> }
-                else { <span class="text-muted">—</span> }
+                else { <span class="text-muted">@EmptyValue</span> }
             </div>
 
             <div class="detail-label">@ShipyardCaption</div>
-            <div class="detail-value">@(Model.ShipyardName ?? "—")</div>
+            <div class="detail-value">@(Model.ShipyardName ?? EmptyValue)</div>
 
             <div class="detail-label">@BudgetCaption</div>
             <div class="detail-value">@Model.Budget?.ToString("C", new CultureInfo("en-US"))</div>
 
             <div class="detail-label">@DescriptionCaption</div>
-            <div class="detail-value text-pre-wrap">@(string.IsNullOrWhiteSpace(Model.Description) ? "—" : Model.Description)</div>
+            <div class="detail-value text-pre-wrap">@(string.IsNullOrWhiteSpace(Model.Description) ? EmptyValue : Model.Description)</div>
         </div>
 
         <div class="entity-actions">

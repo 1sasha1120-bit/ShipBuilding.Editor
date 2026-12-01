@@ -32,8 +32,7 @@ namespace ShipBuilding.Web.Models.Ships
 
         [Display(Name = LaunchDateCaption)]
         [DataType(DataType.Date)]
-        [PastDate(ErrorMessage =
-            LaunchDateInFutureMessage)]
+        [PastDate]
         public DateTime? LaunchDate { get; set; }
 
         [Display(Name = StatusCaption)]

@@ -6,13 +6,16 @@ namespace ShipBuilding.Web.Infrastructure.DataAnnotations
 {
     public class PastDateAttribute : ValidationAttribute, IClientModelValidator
     {
+        public PastDateAttribute() : base(FutureDateMessage)
+        {
+        }
+
         protected override ValidationResult? IsValid(object? value,
             ValidationContext validationContext)
         {
-
             if (value is DateTime date && date > DateTime.Now)
             {
-                return new ValidationResult(ErrorMessage);
+                return new ValidationResult(FormatErrorMessage(validationContext.DisplayName));
             }
             return ValidationResult.Success;
         }
@@ -22,8 +25,7 @@ namespace ShipBuilding.Web.Infrastructure.DataAnnotations
             // Додаємо атрибут, який JS зможе прочитати
             context.Attributes.Add("data-val", "true");
             context.Attributes.Add("data-val-pastdate",
-                ErrorMessage ?? FutureDateMessage);
+                FormatErrorMessage(context.ModelMetadata.GetDisplayName()));
         }
-
     }
 }

@@ -3,7 +3,6 @@ using ShipBuilding.Data;
 using ShipBuilding.Data.Interfaces;
 using ShipBuilding.Repositories.Interfaces;
 using ShipBuilding.Statistics.Dashboard;
-using ShipBuilding.Statistics.DataQuality;
 
 namespace ShipBuilding.Repositories
 {
@@ -17,10 +16,6 @@ namespace ShipBuilding.Repositories
         }
 
         public DashboardModel GetDashboard() => Snapshot().GetDashboardModel();
-
-        public IReadOnlyDictionary<EntityKind, int> GetEntityCounts() => Snapshot().GetEntityCounts();
-
-        public IReadOnlyList<IncompleteRecord> GetIncompleteRecords() => Snapshot().GetIncompleteRecords();
 
         // Знімок поточних даних, щоб усі обрахунки в межах одного виклику бачили той самий стан
         private IReadOnlyDataSet Snapshot() => new ReadOnlyDataSet
