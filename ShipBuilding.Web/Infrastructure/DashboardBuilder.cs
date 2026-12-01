@@ -1,19 +1,23 @@
-﻿using ShipBuilding.Entities;
-using ShipBuilding.Data.Interfaces;
+using AutoMapper;
+using ShipBuilding.Entities;
+using ShipBuilding.Repositories.Interfaces;
 using ShipBuilding.Types;
-using ShipBuilding.Statistics.Dashboard;
+using ShipBuilding.Web.Models.DashboardModels;
+using ShipBuilding.Web.Models.ShipModels;
+using ShipBuilding.Web.Models.ShipProjectModels;
 using static ShipBuilding.Settings.UiSettings;
 
-namespace ShipBuilding.Analysis.Extensions
+namespace ShipBuilding.Web.Infrastructure
 {
-    public static class DashboardMethods
+    public static class DashboardBuilder
     {
-        public static DashboardModel GetDashboardModel(this IReadOnlyDataSet data)
+        public static DashboardModel Build(IUnitOfWork unitOfWork, IMapper mapper)
         {
-            var types = data.Types.ToList();
-            var shipyards = data.Shipyards.ToList();
-            var projects = data.ShipProjects.ToList();
-            var ships = data.Ships.ToList();
+            // Знімок поточних даних, щоб усі обрахунки бачили той самий стан
+            var types = unitOfWork.TypeOfShipsRepository.GetAll().ToList();
+            var shipyards = unitOfWork.ShipyardsRepository.GetAll().ToList();
+            var projects = unitOfWork.ShipProjectsRepository.GetAll().ToList();
+            var ships = unitOfWork.ShipsRepository.GetAll().ToList();
             bool hasSingleRoot = types.Count(t => t.Parent is null) == 1;
 
             return new DashboardModel
@@ -39,23 +43,19 @@ namespace ShipBuilding.Analysis.Extensions
                     .Take(5)
                     .ToList(),
 
-                LatestShips = ships
+                LatestShips = mapper.Map<List<ShipBrowsingModel>>(ships
                     .Where(e => e.LaunchDate.HasValue)
                     .OrderByDescending(e => e.LaunchDate)
-                    .Take(5)
-                    .Select(e => new LatestShip(e.Id, e.Name, e.LaunchDate, e.TypeOfShip?.Name))
-                    .ToList(),
+                    .Take(5)),
 
-                Budget = projects.ToBudgetSummary(),
+                Budget = GetBudgetSummary(projects, mapper),
 
-                ProjectsWithoutShips = projects
+                ProjectsWithoutShips = mapper.Map<List<ShipProjectBrowsingModel>>(projects
                     .Where(p => !ships.Any(s => s.Project?.Id == p.Id))
-                    .OrderBy(p => p.Name)
-                    .Select(p => p.ToProjectInfo())
-                    .ToList(),
+                    .OrderBy(p => p.Name)),
 
                 ShipsByCategory = ships
-                    .GroupBy(s => s.TypeOfShip.GetCategory(skipRoot: hasSingleRoot))
+                    .GroupBy(s => GetCategory(s.TypeOfShip, skipRoot: hasSingleRoot))
                     .Select(g => new CategoryShare(g.Key?.Id, g.Key?.Name ?? WithoutTypeCaption,
                         g.Count(), 100.0 * g.Count() / ships.Count))
                     .OrderBy(c => c.Id is null)          // "Без типу" — в кінці
@@ -65,10 +65,7 @@ namespace ShipBuilding.Analysis.Extensions
             };
         }
 
-        public static ProjectInfo ToProjectInfo(this ShipProject p) =>
-            new(p.Id, p.Name, p.ProjectCode, p.Shipyard?.Name, p.Budget);
-
-        public static BudgetSummary? ToBudgetSummary(this IEnumerable<ShipProject> projects)
+        private static BudgetSummary? GetBudgetSummary(List<ShipProject> projects, IMapper mapper)
         {
             var withBudget = projects.Where(p => p.Budget.HasValue).ToList();
             if (withBudget.Count == 0) return null;
@@ -78,10 +75,11 @@ namespace ShipBuilding.Analysis.Extensions
                 Total: withBudget.Sum(p => p.Budget!.Value),
                 Average: withBudget.Average(p => p.Budget!.Value),
                 ProjectsWithBudget: withBudget.Count,
-                MostExpensive: mostExpensive.ToProjectInfo());
+                MostExpensive: mapper.Map<ShipProjectBrowsingModel>(mostExpensive));
         }
 
-        public static TypeOfShip? GetCategory(this TypeOfShip? type, bool skipRoot)
+        // Категорія — тип верхнього рівня; при єдиному корені — його безпосередній нащадок
+        private static TypeOfShip? GetCategory(TypeOfShip? type, bool skipRoot)
         {
             if (type is null) return null;
 

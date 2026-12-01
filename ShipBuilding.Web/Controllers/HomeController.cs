@@ -13,21 +13,18 @@ namespace ShipBuilding.Web.Controllers
 {
     public class HomeController : Controller
     {
-        private readonly IStatisticsRepository _statisticsRepository;
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
 
-        public HomeController(IStatisticsRepository statisticsRepository, IUnitOfWork unitOfWork,
-            IMapper mapper)
+        public HomeController(IUnitOfWork unitOfWork, IMapper mapper)
         {
-            _statisticsRepository = statisticsRepository;
             _unitOfWork = unitOfWork;
             _mapper = mapper;
         }
 
         public IActionResult Index()
         {
-            return View(_statisticsRepository.GetDashboard());
+            return View(DashboardBuilder.Build(_unitOfWork, _mapper));
         }
 
         public IActionResult TypeOfShips(int page = 1)
