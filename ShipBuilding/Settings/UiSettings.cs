@@ -53,7 +53,6 @@
         public const string CountryCaption = "Країна";
         public const string ShipsCountCaption = "Суден";
         public const string ProjectsCountCaption = "Проєктів";
-        public const string ShortLaunchDateCaption = "Дата спуску";
         // — бюджет проєктів
         public const string BudgetHeader = "Бюджет проєктів";
         public const string BudgetCaption = "Бюджет";

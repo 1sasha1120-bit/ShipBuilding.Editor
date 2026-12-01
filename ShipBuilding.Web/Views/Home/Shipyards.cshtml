@@ -1,5 +1,5 @@
 @model PagedList<ShipBuilding.Web.Models.ShipyardModels.ShipyardBrowsingModel>
-@{ ViewData["Title"] = FullShipyardsHeader; }
+@{ ViewData["Title"] = ShipyardsHeader; }
 
 @section Styles {
     <link rel="stylesheet" href="~/css/entity.css" asp-append-version="true" />
@@ -7,7 +7,7 @@
 
 <div class="d-flex align-items-center gap-3 mb-3">
     <div>
-        <h1 class="mb-1"><i class="fa-solid fa-industry"></i> @FullShipyardsHeader</h1>
+        <h1 class="mb-1"><i class="fa-solid fa-industry"></i> @ShipyardsHeader</h1>
         <p class="text-muted mb-0">@BrowseSubtitle</p>
     </div>
     <a asp-action="Index" class="btn btn-outline-secondary btn-sm ms-auto">@BackToHomeCaption</a>

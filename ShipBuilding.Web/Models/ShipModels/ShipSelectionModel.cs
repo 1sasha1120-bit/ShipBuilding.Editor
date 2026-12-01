@@ -28,8 +28,6 @@ namespace ShipBuilding.Web.Models.ShipModels
         public IEnumerable<ShipBrowsingModel> FilteredData { get; private set; } = null!;
         public ShipsSortingInfo SortingInfo { get; set; } = new();
 
-        //public ShipBrowsingModel SelectedObject { get; set; } = new();
-
 
         private void ApplyFilter(IEnumerable<Ship> data)
         {

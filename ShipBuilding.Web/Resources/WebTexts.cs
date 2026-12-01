@@ -2,15 +2,10 @@
 
 namespace ShipBuilding.Web.Resources
 {
-    /// <summary>
-    /// Написи веб-інтерфейсу: заголовки сторінок, кнопки, підписи колонок,
-    /// пункти випадаючих списків та повідомлення про порожні дані.
-    /// Спільні для всіх проєктів назви сутностей і атрибутів — у ShipBuilding.Settings.UiSettings.
-    /// </summary>
     public static class WebTexts
     {
         // Головна сторінка (dashboard)
-        public const string HomePageTitle = "Головна";
+        public const string HomePageCaption = "Головна";
         public const string DashboardSubtitle = "Зведена інформація";
         public const string NoBudgetsMessage = "Жоден проєкт не має бюджету";
         public const string AllProjectsHaveShipsMessage = "Для кожного проєкту вже є судна";
@@ -30,7 +25,6 @@ namespace ShipBuilding.Web.Resources
         // Адмін панель
         public const string AdminPanelCaption = "Адмін панель";
         public const string AdminPanelSubtitle = "Редагування довідників і реєстрів";
-        public const string HomePageCaption = "Головна";
         public const string OpenListCaption = "Відкрити";
         public const string RecordsCountCaption = "Записів";
         public const string TypeOfShipsDescription = "Ієрархія та класифікація";
@@ -40,18 +34,7 @@ namespace ShipBuilding.Web.Resources
         public const string IncompleteRecordsHeader = "Потребують заповнення";
         public const string AllRecordsCompleteMessage = "Усі записи заповнені";
 
-        // Додаткові назви сутностей
-        public const string ShortProjectCaption = "Проєкт";
-        public const string FullShipyardCaption = "Суднобудівний завод";
-        public const string FullShipyardsHeader = "Суднобудівні заводи";
-
-        // Короткі підписи атрибутів (заголовки колонок, картки)
-        public const string ShortRegistrationNumberCaption = "Реєстраційний номер";
-        public const string ShortTypeCaption = "Тип";
-        public const string ShortCodeCaption = "Код";
-        public const string ShortYearCaption = "Рік";
-        public const string ShortDocksCaption = "Доків";
-        public const string ShortCapacityCaption = "Потужність";
+        // Підписи з одиницями виміру (назви сутностей і атрибутів — у UiSettings)
         public const string BudgetUsdCaption = "Бюджет, USD";
         public const string TonnesUnit = "т";
 
@@ -88,7 +71,7 @@ namespace ShipBuilding.Web.Resources
         public const string FillFormSubtitle = "Заповніть поля та збережіть";
         public const string DetailsSubtitle = "детальна інформація";
         public const string ShipDetailsSubtitle = $"{ShipCaption} · {DetailsSubtitle}";
-        public const string ShipyardDetailsSubtitle = $"{FullShipyardCaption} · {DetailsSubtitle}";
+        public const string ShipyardDetailsSubtitle = $"{ShipyardCaption} · {DetailsSubtitle}";
         public const string TypeOfShipDetailsSubtitle = $"{TypeOfShipCaption} · {DetailsSubtitle}";
         public const string ProjectDetailsSubtitle = $"{ProjectCaption} · {DetailsSubtitle}";
 
@@ -106,15 +89,14 @@ namespace ShipBuilding.Web.Resources
         public const string TypeOfShipDetailsTitle = $"{TypeOfShipCaption} — {DetailsTitleSuffix}";
         public const string TypeOfShipEditTitle = $"{TypeOfShipCaption} — {EditingTitleSuffix}";
         public const string TypeOfShipDeleteTitle = $"{TypeOfShipCaption} — {DeletingTitleSuffix}";
-        public const string ProjectDetailsTitle = $"{ShortProjectCaption} — {DetailsTitleSuffix}";
-        public const string ProjectEditTitle = $"{ShortProjectCaption} — {EditingTitleSuffix}";
-        public const string ProjectDeleteTitle = $"{ShortProjectCaption} — {DeletingTitleSuffix}";
+        public const string ProjectDetailsTitle = $"{ProjectCaption} — {DetailsTitleSuffix}";
+        public const string ProjectEditTitle = $"{ProjectCaption} — {EditingTitleSuffix}";
+        public const string ProjectDeleteTitle = $"{ProjectCaption} — {DeletingTitleSuffix}";
 
         // Заголовки сторінок створення / редагування / видалення
         public const string NewShipHeader = "Нове судно";
         public const string NewShipyardHeader = "Новий завод";
         public const string NewTypeOfShipHeader = "Новий тип судна";
-        public const string NewProjectTitle = "Новий проєкт";
         public const string NewProjectHeader = "Новий проєкт судна";
 
         public const string EditShipHeader = "Редагування судна";

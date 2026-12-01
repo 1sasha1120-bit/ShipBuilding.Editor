@@ -1,5 +1,5 @@
 @model ShipBuilding.Web.Models.ShipyardModels.ShipyardSelectionModel
-@{ ViewData["Title"] = FullShipyardsHeader; }
+@{ ViewData["Title"] = ShipyardsHeader; }
 
 @section Styles {
     <link rel="stylesheet" href="~/css/entity.css" asp-append-version="true" />
@@ -14,7 +14,7 @@
 }
 
 <div class="d-flex align-items-center gap-3 mb-3">
-    <h1 class="mb-0"><i class="fa-solid fa-industry"></i> @FullShipyardsHeader</h1>
+    <h1 class="mb-0"><i class="fa-solid fa-industry"></i> @ShipyardsHeader</h1>
     <partial name="_ActionButton" model='ActionButtonModel.CreateLink("btn-sm ms-auto")' />
     <a asp-controller="Admin" asp-action="Index" class="btn btn-outline-secondary btn-sm">@BackToAdminCaption</a>
 </div>
@@ -28,9 +28,9 @@
                 <tr>
                     <th><a asp-action="Index" asp-route-filter="@Model.Filter" asp-route-NameOrder="@Model.SortingInfo.NameOrder" asp-route-sortFieldName="Name" class="text-decoration-none text-dark fw-bold">@NameCaption <i class="bi bi-arrow-down-up"></i></a></th>
                     <th><a asp-action="Index" asp-route-filter="@Model.Filter" asp-route-CountryNameOrder="@Model.SortingInfo.CountryNameOrder" asp-route-sortFieldName="CountryName" class="text-decoration-none text-dark fw-bold">@CountryCaption <i class="bi bi-arrow-down-up"></i></a></th>
-                    <th><a asp-action="Index" asp-route-filter="@Model.Filter" asp-route-YearOfFoundedOrder="@Model.SortingInfo.YearOfFoundedOrder" asp-route-sortFieldName="YearOfFounded" class="text-decoration-none text-dark fw-bold">@ShortYearCaption <i class="bi bi-arrow-down-up"></i></a></th>
-                    <th><a asp-action="Index" asp-route-filter="@Model.Filter" asp-route-NumberOfDocksOrder="@Model.SortingInfo.NumberOfDocksOrder" asp-route-sortFieldName="NumberOfDocks" class="text-decoration-none text-dark fw-bold">@ShortDocksCaption <i class="bi bi-arrow-down-up"></i></a></th>
-                    <th><a asp-action="Index" asp-route-filter="@Model.Filter" asp-route-CapacityPerYearOrder="@Model.SortingInfo.CapacityPerYearOrder" asp-route-sortFieldName="CapacityPerYear" class="text-decoration-none text-dark fw-bold">@ShortCapacityCaption <i class="bi bi-arrow-down-up"></i></a></th>
+                    <th><a asp-action="Index" asp-route-filter="@Model.Filter" asp-route-YearOfFoundedOrder="@Model.SortingInfo.YearOfFoundedOrder" asp-route-sortFieldName="YearOfFounded" class="text-decoration-none text-dark fw-bold">@YearOfFoundedCaption <i class="bi bi-arrow-down-up"></i></a></th>
+                    <th><a asp-action="Index" asp-route-filter="@Model.Filter" asp-route-NumberOfDocksOrder="@Model.SortingInfo.NumberOfDocksOrder" asp-route-sortFieldName="NumberOfDocks" class="text-decoration-none text-dark fw-bold">@NumberOfDocksCaption <i class="bi bi-arrow-down-up"></i></a></th>
+                    <th><a asp-action="Index" asp-route-filter="@Model.Filter" asp-route-CapacityPerYearOrder="@Model.SortingInfo.CapacityPerYearOrder" asp-route-sortFieldName="CapacityPerYear" class="text-decoration-none text-dark fw-bold">@CapacityPerYearCaption <i class="bi bi-arrow-down-up"></i></a></th>
                     <th class="col-actions-170"></th>
                 </tr>
             </thead>
