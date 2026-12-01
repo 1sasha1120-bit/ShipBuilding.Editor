@@ -3,7 +3,6 @@ using Microsoft.AspNetCore.Mvc;
 using ShipBuilding.Entities;
 using ShipBuilding.Repositories.Extensions;
 using ShipBuilding.Repositories.Interfaces;
-using ShipBuilding.Web.Controllers.Extensions;
 using ShipBuilding.Web.Infrastructure;
 using ShipBuilding.Web.Models.TypeOfShipModels;
 using static ShipBuilding.Settings.UiSettings;

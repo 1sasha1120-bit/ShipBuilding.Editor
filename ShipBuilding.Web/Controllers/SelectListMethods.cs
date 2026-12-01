@@ -2,7 +2,7 @@
 using ShipBuilding.Entities;
 using ShipBuilding.Repositories.Interfaces;
 
-namespace ShipBuilding.Web.Controllers.Extensions
+namespace ShipBuilding.Web.Controllers
 {
     public static class SelectListCreator
     {

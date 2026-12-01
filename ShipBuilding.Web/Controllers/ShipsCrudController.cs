@@ -3,7 +3,6 @@ using Microsoft.AspNetCore.Mvc;
 using ShipBuilding.Entities;
 using ShipBuilding.Repositories.Extensions;
 using ShipBuilding.Repositories.Interfaces;
-using ShipBuilding.Web.Controllers.Extensions;
 using ShipBuilding.Web.Models.ShipModels;
 using static ShipBuilding.Settings.UiSettings;
 using static ShipBuilding.Web.Resources.WebMessages;
@@ -15,14 +14,12 @@ namespace ShipBuilding.Web.Controllers
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
         private readonly IShipsRepository _repository;
-        private readonly IEnumerable<Ship> _objects;
 
         public ShipsCrudController(IUnitOfWork unitOfWork, IMapper mapper)
         {
             _unitOfWork = unitOfWork;
             _mapper = mapper;
             _repository = _unitOfWork.ShipsRepository;
-            _objects = _repository.GetAll();
         }
 
         // ---------------------------------------------------------------------------
@@ -34,7 +31,7 @@ namespace ShipBuilding.Web.Controllers
             sortingInfo ??= new();
             filter.ShipyardSelectList = SelectListCreator.CreateShipyardSelectList(_unitOfWork, filter.ShipyardName);
             filter.TypeOfShipSelectList = SelectListCreator.CreateTypeOfShipSelectList(_unitOfWork, filter.TypeOfShipName);
-            var data = _mapper.Map<List<ShipBrowsingModel>>(_objects);
+            var data = _mapper.Map<List<ShipBrowsingModel>>(_repository.GetAll());
             var model = new ShipSelectionModel(filter, sortingInfo, data, sortFieldName);
             return View(model);
         }
@@ -140,7 +137,7 @@ namespace ShipBuilding.Web.Controllers
         [HttpGet]
         public IActionResult Delete(int id)
         {
-            var obj = _objects.FirstOrDefault(e => e.Id == id);
+            var obj = _repository.GetAll().FirstOrDefault(e => e.Id == id);
             if (obj == null) return NotFound();
 
             return View(_mapper.Map<ShipEditingModel>(obj));
@@ -150,7 +147,7 @@ namespace ShipBuilding.Web.Controllers
         [ValidateAntiForgeryToken] // для захисту від CSRF-атак
         public IActionResult DeleteConfirmed(int id)
         {
-            var obj = _objects.FirstOrDefault(e => e.Id == id);
+            var obj = _repository.GetAll().FirstOrDefault(e => e.Id == id);
             if (obj == null)
             {
                 TempData["message"] = NotFoundMessage(ShipCaption, id);

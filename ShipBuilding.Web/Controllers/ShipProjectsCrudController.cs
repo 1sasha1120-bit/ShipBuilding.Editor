@@ -3,7 +3,6 @@ using Microsoft.AspNetCore.Mvc;
 using ShipBuilding.Entities;
 using ShipBuilding.Repositories.Extensions;
 using ShipBuilding.Repositories.Interfaces;
-using ShipBuilding.Web.Controllers.Extensions;
 using ShipBuilding.Web.Models.ShipProjectModels;
 using static ShipBuilding.Settings.UiSettings;
 using static ShipBuilding.Web.Resources.WebMessages;
@@ -15,14 +14,12 @@ namespace ShipBuilding.Web.Controllers
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
         private readonly IShipProjectsRepository _repository;
-        private readonly IEnumerable<ShipProject> _objects;
 
         public ShipProjectsCrudController(IUnitOfWork unitOfWork, IMapper mapper)
         {
             _unitOfWork = unitOfWork;
             _mapper = mapper;
             _repository = _unitOfWork.ShipProjectsRepository;
-            _objects = _repository.GetAll();
         }
 
         // ---------------------------------------------------------------------------
@@ -33,7 +30,7 @@ namespace ShipBuilding.Web.Controllers
             filter      ??= new();
             sortingInfo ??= new();
             filter.ShipyardSelectList = SelectListCreator.CreateShipyardSelectList(_unitOfWork, filter.ShipyardName);
-            var data = _mapper.Map<List<ShipProjectBrowsingModel>>(_objects);
+            var data = _mapper.Map<List<ShipProjectBrowsingModel>>(_repository.GetAll());
             var model = new ShipProjectSelectionModel(filter, sortingInfo, data, sortFieldName);
             return View(model);
         }
@@ -141,7 +138,7 @@ namespace ShipBuilding.Web.Controllers
         [HttpGet]
         public ActionResult Delete(int id)
         {
-            var obj = _objects.FirstOrDefault(e => e.Id == id);
+            var obj = _repository.GetAll().FirstOrDefault(e => e.Id == id);
             if (obj == null) return NotFound();
 
             return View(_mapper.Map<ShipProjectEditingModel>(obj));
@@ -151,7 +148,7 @@ namespace ShipBuilding.Web.Controllers
         [ValidateAntiForgeryToken]
         public ActionResult DeleteConfirmed(int id)
         {
-            var obj = _objects.FirstOrDefault(e => e.Id == id);
+            var obj = _repository.GetAll().FirstOrDefault(e => e.Id == id);
             if (obj == null)
             {
                 TempData["message"] = NotFoundMessage(ProjectCaption, id);
