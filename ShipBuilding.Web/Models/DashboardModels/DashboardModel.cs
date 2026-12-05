@@ -39,27 +39,61 @@ namespace ShipBuilding.Web.Models.DashboardModels
         public IReadOnlyList<CategoryShare> ShipsByCategory { get; init; } = [];
     }
 
-    public record StatusShare(
-        [property: Display(Name = StatusCaption)] ShipStatus Status,
-        [property: Display(Name = CountCaption)] int Count,
-        [property: Display(Name = PercentCaption)] double Percent);
+    public record StatusShare
+    {
+        [Display(Name = StatusCaption)]
+        public ShipStatus Status { get; init; }
 
-    public record CategoryShare(
-        int? Id,
-        [property: Display(Name = CategoryCaption)] string? Name,
-        [property: Display(Name = CountCaption)] int Count,
-        [property: Display(Name = PercentCaption)] double Percent);
+        [Display(Name = CountCaption)]
+        public int Count { get; init; }
 
-    public record ShipyardSummary(
-        int Id,
-        [property: Display(Name = ShipyardCaption)] string? Name,
-        [property: Display(Name = CountryNameCaption)] string? CountryName,
-        [property: Display(Name = ShipsCountCaption)] int ShipsCount,
-        [property: Display(Name = ProjectsCountCaption)] int ProjectsCount);
+        [Display(Name = PercentCaption)]
+        public double Percent { get; init; }
+    }
 
-    public record BudgetSummary(
-        [property: Display(Name = TotalBudgetCaption)] decimal Total,
-        [property: Display(Name = AverageBudgetCaption)] decimal Average,
-        [property: Display(Name = ProjectsWithBudgetCaption)] int ProjectsWithBudget,
-        [property: Display(Name = MostExpensiveProjectCaption)] ShipProjectBrowsingModel? MostExpensive);
+    public record CategoryShare
+    {
+        public int? Id { get; init; }
+
+        [Display(Name = CategoryCaption)]
+        public string? Name { get; init; }
+
+        [Display(Name = CountCaption)]
+        public int Count { get; init; }
+
+        [Display(Name = PercentCaption)]
+        public double Percent { get; init; }
+    }
+
+    public record ShipyardSummary
+    {
+        public int Id { get; init; }
+
+        [Display(Name = ShipyardCaption)]
+        public string? Name { get; init; }
+
+        [Display(Name = CountryNameCaption)]
+        public string? CountryName { get; init; }
+
+        [Display(Name = ShipsCountCaption)]
+        public int ShipsCount { get; init; }
+
+        [Display(Name = ProjectsCountCaption)]
+        public int ProjectsCount { get; init; }
+    }
+
+    public record BudgetSummary
+    {
+        [Display(Name = TotalBudgetCaption)]
+        public decimal Total { get; init; }
+
+        [Display(Name = AverageBudgetCaption)]
+        public decimal Average { get; init; }
+
+        [Display(Name = ProjectsWithBudgetCaption)]
+        public int ProjectsWithBudget { get; init; }
+
+        [Display(Name = MostExpensiveProjectCaption)]
+        public ShipProjectBrowsingModel? MostExpensive { get; init; }
+    }
 }

@@ -30,14 +30,23 @@ namespace ShipBuilding.Web.Infrastructure
                 ShipsByStatus = ships
                     .GroupBy(e => e.Status)
                     .OrderBy(g => g.Key == ShipStatus.Unknown ? int.MaxValue : (int)g.Key)
-                    .Select(g => new StatusShare(g.Key, g.Count(),
-                        100.0 * g.Count() / ships.Count))
+                    .Select(g => new StatusShare
+                    {
+                        Status = g.Key,
+                        Count = g.Count(),
+                        Percent = 100.0 * g.Count() / ships.Count
+                    })
                     .ToList(),
 
                 Shipyards = shipyards
-                    .Select(y => new ShipyardSummary(y.Id, y.Name, y.CountryName,
-                        ships.Count(s => ReferenceEquals(s.Shipyard, y)),
-                        projects.Count(p => ReferenceEquals(p.Shipyard, y))))
+                    .Select(y => new ShipyardSummary
+                    {
+                        Id = y.Id,
+                        Name = y.Name,
+                        CountryName = y.CountryName,
+                        ShipsCount = ships.Count(s => ReferenceEquals(s.Shipyard, y)),
+                        ProjectsCount = projects.Count(p => ReferenceEquals(p.Shipyard, y))
+                    })
                     .OrderByDescending(y => y.ShipsCount)
                     .ThenBy(y => y.Name)
                     .Take(5)
@@ -56,8 +65,13 @@ namespace ShipBuilding.Web.Infrastructure
 
                 ShipsByCategory = ships
                     .GroupBy(s => GetCategory(s.TypeOfShip, skipRoot: hasSingleRoot))
-                    .Select(g => new CategoryShare(g.Key?.Id, g.Key?.Name ?? WithoutTypeCaption,
-                        g.Count(), 100.0 * g.Count() / ships.Count))
+                    .Select(g => new CategoryShare
+                    {
+                        Id = g.Key?.Id,
+                        Name = g.Key?.Name ?? WithoutTypeCaption,
+                        Count = g.Count(),
+                        Percent = 100.0 * g.Count() / ships.Count
+                    })
                     .OrderBy(c => c.Id is null)          // "Без типу" — в кінці
                     .ThenByDescending(c => c.Count)
                     .ThenBy(c => c.Name)
@@ -71,11 +85,13 @@ namespace ShipBuilding.Web.Infrastructure
             if (withBudget.Count == 0) return null;
 
             var mostExpensive = withBudget.MaxBy(p => p.Budget!.Value)!;
-            return new BudgetSummary(
-                Total: withBudget.Sum(p => p.Budget!.Value),
-                Average: withBudget.Average(p => p.Budget!.Value),
-                ProjectsWithBudget: withBudget.Count,
-                MostExpensive: mapper.Map<ShipProjectBrowsingModel>(mostExpensive));
+            return new BudgetSummary
+            {
+                Total = withBudget.Sum(p => p.Budget!.Value),
+                Average = withBudget.Average(p => p.Budget!.Value),
+                ProjectsWithBudget = withBudget.Count,
+                MostExpensive = mapper.Map<ShipProjectBrowsingModel>(mostExpensive)
+            };
         }
 
         // Категорія — тип верхнього рівня; при єдиному корені — його безпосередній нащадок
