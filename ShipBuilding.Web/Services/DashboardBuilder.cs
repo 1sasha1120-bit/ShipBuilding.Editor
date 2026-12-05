@@ -7,7 +7,7 @@ using ShipBuilding.Web.Models.ShipModels;
 using ShipBuilding.Web.Models.ShipProjectModels;
 using static ShipBuilding.Settings.UiSettings;
 
-namespace ShipBuilding.Web.Infrastructure
+namespace ShipBuilding.Web.Services
 {
     public static class DashboardBuilder
     {

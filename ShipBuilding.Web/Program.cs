@@ -1,5 +1,5 @@
 using ShipBuilding.Repositories.Interfaces;
-using ShipBuilding.Web.Services;
+using ShipBuilding.Web.Infrastructure;
 
 namespace ShipBuilding.Web
 {

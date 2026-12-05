@@ -4,7 +4,7 @@ using ShipBuilding.Repositories;
 using ShipBuilding.Repositories.Interfaces;
 using ShipBuilding.Data.Testing;
 
-namespace ShipBuilding.Web.Services
+namespace ShipBuilding.Web.Infrastructure
 {
     public class DataInitializer
     {

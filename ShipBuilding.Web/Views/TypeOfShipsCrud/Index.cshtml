@@ -47,9 +47,7 @@
                     @foreach (var item in Model.FilteredData)
                     {
                         <tr>
-                            <td class="tree-depth-cell" style="--depth:@item.Depth">
-                                @item.Name
-                            </td>
+                            <td>@item.Name</td>
                             <td>
                                 @if (!string.IsNullOrWhiteSpace(item.TypeCode))
                                 {<span class="tree-code">@item.TypeCode</span>}

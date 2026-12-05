@@ -3,7 +3,6 @@ using Microsoft.AspNetCore.Mvc;
 using ShipBuilding.Entities;
 using ShipBuilding.Repositories.Extensions;
 using ShipBuilding.Repositories.Interfaces;
-using ShipBuilding.Web.Infrastructure;
 using ShipBuilding.Web.Models.TypeOfShipModels;
 using static ShipBuilding.Settings.UiSettings;
 using static ShipBuilding.Web.Resources.WebMessages;
@@ -30,9 +29,8 @@ namespace ShipBuilding.Web.Controllers
         public IActionResult Index(TypeOfShipsFilter filter, bool? expand)
         {
             filter ??= new();
-            var treeData = TreeBuilder.BuildTree(_objects, _mapper);
-            var flatData = TreeBuilder.BuildFlatList(_objects, _mapper);
-            var model    = new TypeOfShipSelectionModel(filter, treeData, flatData, expand);
+            var data  = _mapper.Map<List<TypeOfShipBrowsingModel>>(_objects);
+            var model = new TypeOfShipSelectionModel(filter, data, expand);
             return View(model);
         }
 

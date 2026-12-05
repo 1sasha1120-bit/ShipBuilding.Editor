@@ -27,7 +27,7 @@
                 @foreach (var item in Model)
                 {
                     <tr>
-                        <td class="@(item.Depth == 0 ? "fw-semibold" : "fw-medium")">@item.Name</td>
+                        <td>@item.Name</td>
                         <td>
                             @if (!string.IsNullOrWhiteSpace(item.TypeCode))
                             { <span class="field-badge">@item.TypeCode</span> }

@@ -8,8 +8,8 @@ namespace ShipBuilding.Web.Models.TypeOfShipModels
     {
         public TypeOfShipProfile()
         {
-            // ParentName береться з Parent.Name автоматично (flattening);
-            // Depth і Children для дерева заповнює TreeBuilder
+            // ParentId і ParentName беруться з Parent.Id і Parent.Name автоматично (flattening);
+            // Depth і Children для дерева заповнює TypeOfShipSelectionModel
             CreateMap<TypeOfShip, TypeOfShipBrowsingModel>();
             CreateMap<TypeOfShip, TypeOfShipEditingModel>();
 

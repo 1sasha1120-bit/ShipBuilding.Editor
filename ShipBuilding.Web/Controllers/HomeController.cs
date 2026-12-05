@@ -1,11 +1,12 @@
 using AutoMapper;
 using Microsoft.AspNetCore.Mvc;
 using ShipBuilding.Repositories.Interfaces;
-using ShipBuilding.Web.Infrastructure;
 using ShipBuilding.Web.Models;
 using ShipBuilding.Web.Models.ShipModels;
 using ShipBuilding.Web.Models.ShipProjectModels;
 using ShipBuilding.Web.Models.ShipyardModels;
+using ShipBuilding.Web.Models.TypeOfShipModels;
+using ShipBuilding.Web.Services;
 using System.Diagnostics;
 
 namespace ShipBuilding.Web.Controllers
@@ -25,8 +26,9 @@ namespace ShipBuilding.Web.Controllers
 
         public IActionResult TypeOfShips()
         {
-            // Плоский список у порядку ієрархії: батьківський тип, за ним його підтипи
-            var model = TreeBuilder.BuildFlatList(_unitOfWork.TypeOfShipsRepository.GetAll(), _mapper);
+            var model = _mapper.Map<List<TypeOfShipBrowsingModel>>(_unitOfWork.TypeOfShipsRepository.GetAll())
+                .OrderBy(e => e.Name)
+                .ToList();
             return View(model);
         }
 

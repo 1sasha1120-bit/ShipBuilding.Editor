@@ -13,10 +13,12 @@ namespace ShipBuilding.Web.Models.TypeOfShipModels
         [Display(Name = TypeCodeCaption)]
         public string? TypeCode { get; set; }
 
+        public int? ParentId { get; set; }
+
         [Display(Name = ParentCaption)]
         public string? ParentName { get; set; }
 
-        // Місце в ієрархії (заповнює TreeBuilder)
+        // Місце в дереві (заповнює TypeOfShipSelectionModel)
         public int Depth { get; set; }
         public List<TypeOfShipBrowsingModel> Children { get; set; } = [];
         public bool HasChildren => Children.Count > 0;
