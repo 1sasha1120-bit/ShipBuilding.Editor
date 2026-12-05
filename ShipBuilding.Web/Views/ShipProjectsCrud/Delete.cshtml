@@ -38,7 +38,7 @@
         <form asp-action="Delete">
             <input type="hidden" asp-for="Id" />
             <div class="entity-actions">
-                <partial name="_ActionButton" model="ActionButtonModel.DeleteSubmit()" />
+                <action-button kind="Delete" submit="true" />
                 <a asp-action="Index" class="btn btn-outline-secondary">@CancelCaption</a>
             </div>
         </form>

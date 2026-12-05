@@ -45,7 +45,7 @@
                 <span asp-validation-for="CapacityPerYear" class="text-danger small"></span>
             </div>
             <div class="entity-actions">
-                <partial name="_ActionButton" model="ActionButtonModel.SaveSubmit()" />
+                <action-button kind="Save" submit="true" />
                 <a asp-action="Index" class="btn-back">@BackToListCaption</a>
             </div>
         </form>

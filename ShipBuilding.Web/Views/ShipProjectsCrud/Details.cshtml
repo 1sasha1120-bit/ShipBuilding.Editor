@@ -37,8 +37,8 @@
         </div>
 
         <div class="entity-actions">
-            <partial name="_ActionButton" model="ActionButtonModel.EditLink(Model.Id)" />
-            <partial name="_ActionButton" model="ActionButtonModel.DeleteLink(Model.Id)" />
+            <action-button kind="Edit" route-id="@Model.Id" />
+            <action-button kind="Delete" route-id="@Model.Id" />
             <a asp-action="Index" class="btn-back">@BackToListCaption</a>
         </div>
     </div>
