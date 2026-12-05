@@ -2,7 +2,6 @@ using AutoMapper;
 using Microsoft.AspNetCore.Mvc;
 using ShipBuilding.Repositories.Interfaces;
 using ShipBuilding.Web.Infrastructure;
-using ShipBuilding.Web.Infrastructure.Paging;
 using ShipBuilding.Web.Models;
 using ShipBuilding.Web.Models.ShipModels;
 using ShipBuilding.Web.Models.ShipProjectModels;
@@ -22,40 +21,36 @@ namespace ShipBuilding.Web.Controllers
             _mapper = mapper;
         }
 
-        public IActionResult Index()
-        {
-            return View(DashboardBuilder.Build(_unitOfWork, _mapper));
-        }
+        public IActionResult Index() => View(DashboardBuilder.Build(_unitOfWork, _mapper));
 
-        public IActionResult TypeOfShips(int page = 1)
+        public IActionResult TypeOfShips()
         {
             // Плоский список у порядку ієрархії: батьківський тип, за ним його підтипи
-            var model = TreeBuilder.BuildFlatList(_unitOfWork.TypeOfShipsRepository.GetAll(), _mapper)
-                .ToPagedList(page);
+            var model = TreeBuilder.BuildFlatList(_unitOfWork.TypeOfShipsRepository.GetAll(), _mapper);
             return View(model);
         }
 
-        public IActionResult Shipyards(int page = 1)
+        public IActionResult Shipyards()
         {
             var model = _mapper.Map<List<ShipyardBrowsingModel>>(_unitOfWork.ShipyardsRepository.GetAll())
                 .OrderBy(e => e.Name)
-                .ToPagedList(page);
+                .ToList();
             return View(model);
         }
 
-        public IActionResult ShipProjects(int page = 1)
+        public IActionResult ShipProjects()
         {
             var model = _mapper.Map<List<ShipProjectBrowsingModel>>(_unitOfWork.ShipProjectsRepository.GetAll())
                 .OrderBy(e => e.Name)
-                .ToPagedList(page);
+                .ToList();
             return View(model);
         }
 
-        public IActionResult Ships(int page = 1)
+        public IActionResult Ships()
         {
             var model = _mapper.Map<List<ShipBrowsingModel>>(_unitOfWork.ShipsRepository.GetAll())
                 //.OrderBy(e => e.Name)
-                .ToPagedList(page);
+                .ToList();
             return View(model);
         }
 

@@ -41,10 +41,17 @@ namespace ShipBuilding.Web.Controllers
         [HttpGet]
         public IActionResult Details(int id)
         {
-            var obj = _repository.GetById(id);
-            if (obj == null) return NotFound();
+            try
+            {
+                var obj = _repository.GetById(id);
+                if (obj == null) return NotFound();
 
-            return View(_mapper.Map<ShipEditingModel>(obj));
+                return View(_mapper.Map<ShipEditingModel>(obj));
+            }
+            catch (KeyNotFoundException)
+            {
+                return NotFound();
+            }
         }
 
         // ---------------------------------------------------------------------------
@@ -93,12 +100,19 @@ namespace ShipBuilding.Web.Controllers
         [HttpGet]
         public IActionResult Edit(int id)
         {
-            var obj = _repository.GetById(id);
-            if (obj == null) return NotFound();
+            try
+            {
+                var obj = _repository.GetById(id);
+                if (obj == null) return NotFound();
 
-            var model = _mapper.Map<ShipEditingModel>(obj);
-            FillSelectLists(model);
-            return View(model);
+                var model = _mapper.Map<ShipEditingModel>(obj);
+                FillSelectLists(model);
+                return View(model);
+            }
+            catch (KeyNotFoundException)
+            {
+                return NotFound();
+            }
         }
 
         [HttpPost]

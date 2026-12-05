@@ -20,12 +20,6 @@ namespace ShipBuilding.Web.Resources
         // Перегляд довідників і реєстрів з головної сторінки (без редагування)
         public const string BrowseSubtitle = "Перегляд";
 
-        // Пагінація
-        public const string PaginationCaption = "Сторінки";
-        public const string PreviousPageCaption = "Попередня сторінка";
-        public const string NextPageCaption = "Наступна сторінка";
-        public const string ShownRecordsFormat = "Записи {0}–{1} з {2}";
-
         // Адмін-панель
         public const string AdminPanelCaption = "Адмін-панель";
         public const string AdminPanelSubtitle = "Редагування довідників і реєстрів";

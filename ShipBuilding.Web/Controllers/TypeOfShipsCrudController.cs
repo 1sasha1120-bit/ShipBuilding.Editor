@@ -39,21 +39,29 @@ namespace ShipBuilding.Web.Controllers
         // ---------------------------------------------------------------------------
 
         [HttpGet]
-        public ActionResult Details(int id)
+        public IActionResult Details(int id)
         {
-            var obj = _repository.GetById(id);
-            if (obj == null) return NotFound();
-            return View(_mapper.Map<TypeOfShipEditingModel>(obj));
+            try
+            {
+                var obj = _repository.GetById(id);
+                if (obj == null) return NotFound();
+
+                return View(_mapper.Map<TypeOfShipEditingModel>(obj));
+            }
+            catch (KeyNotFoundException)
+            {
+                return NotFound();
+            }
         }
 
         // ---------------------------------------------------------------------------
 
         [HttpGet]
-        public ActionResult Create() =>
+        public IActionResult Create() =>
             View(new TypeOfShipEditingModel { ParentSelectList = SelectListCreator.CreateParentSelectList(_objects) });
 
         [HttpPost]
-        public ActionResult Create(TypeOfShipEditingModel model)
+        public IActionResult Create(TypeOfShipEditingModel model)
         {
             if (ModelState.IsValid)
             {
@@ -85,17 +93,25 @@ namespace ShipBuilding.Web.Controllers
         // ---------------------------------------------------------------------------
 
         [HttpGet]
-        public ActionResult Edit(int id)
+        public IActionResult Edit(int id)
         {
-            var obj = _repository.GetById(id);
-            if (obj == null) return NotFound();
-            var model = _mapper.Map<TypeOfShipEditingModel>(obj);
-            model.ParentSelectList = SelectListCreator.CreateParentSelectList(_objects, model.ParentName, id);
-            return View(model);
+            try
+            {
+                var obj = _repository.GetById(id);
+                if (obj == null) return NotFound();
+
+                var model = _mapper.Map<TypeOfShipEditingModel>(obj);
+                model.ParentSelectList = SelectListCreator.CreateParentSelectList(_objects, model.ParentName, id);
+                return View(model);
+            }
+            catch (KeyNotFoundException)
+            {
+                return NotFound();
+            }
         }
 
         [HttpPost]
-        public ActionResult Edit(TypeOfShipEditingModel model)
+        public IActionResult Edit(TypeOfShipEditingModel model)
         {
             if (ModelState.IsValid)
             {
@@ -127,7 +143,7 @@ namespace ShipBuilding.Web.Controllers
         // ---------------------------------------------------------------------------
 
         [HttpGet]
-        public ActionResult Delete(int id)
+        public IActionResult Delete(int id)
         {
             var obj = _objects.FirstOrDefault(e => e.Id == id);
             if (obj == null) return NotFound();
@@ -136,7 +152,7 @@ namespace ShipBuilding.Web.Controllers
 
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
-        public ActionResult DeleteConfirmed(int id)
+        public IActionResult DeleteConfirmed(int id)
         {
             var obj = _objects.FirstOrDefault(e => e.Id == id);
             if (obj == null)

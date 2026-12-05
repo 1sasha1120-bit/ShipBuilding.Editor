@@ -37,21 +37,28 @@ namespace ShipBuilding.Web.Controllers
         // ---------------------------------------------------------------------------
 
         [HttpGet]
-        public ActionResult Details(int id)
+        public IActionResult Details(int id)
         {
-            var obj = _repository.GetById(id);
-            if (obj == null) return NotFound();
+            try
+            {
+                var obj = _repository.GetById(id);
+                if (obj == null) return NotFound();
 
-            return View(_mapper.Map<ShipyardEditingModel>(obj));
+                return View(_mapper.Map<ShipyardEditingModel>(obj));
+            }
+            catch (KeyNotFoundException)
+            {
+                return NotFound();
+            }
         }
 
         // ---------------------------------------------------------------------------
 
         [HttpGet]
-        public ActionResult Create() => View(new ShipyardEditingModel());
+        public IActionResult Create() => View(new ShipyardEditingModel());
 
         [HttpPost]
-        public ActionResult Create(ShipyardEditingModel model)
+        public IActionResult Create(ShipyardEditingModel model)
         {
             if (ModelState.IsValid)
             {
@@ -82,15 +89,23 @@ namespace ShipBuilding.Web.Controllers
         // ---------------------------------------------------------------------------
 
         [HttpGet]
-        public ActionResult Edit(int id)
+        public IActionResult Edit(int id)
         {
-            var obj = _repository.GetById(id);
-            if (obj == null) return NotFound();
-            return View(_mapper.Map<ShipyardEditingModel>(obj));
+            try
+            {
+                var obj = _repository.GetById(id);
+                if (obj == null) return NotFound();
+
+                return View(_mapper.Map<ShipyardEditingModel>(obj));
+            }
+            catch (KeyNotFoundException)
+            {
+                return NotFound();
+            }
         }
 
         [HttpPost]
-        public ActionResult Edit(ShipyardEditingModel model)
+        public IActionResult Edit(ShipyardEditingModel model)
         {
             if (ModelState.IsValid)
             {
@@ -121,7 +136,7 @@ namespace ShipBuilding.Web.Controllers
         // ---------------------------------------------------------------------------
 
         [HttpGet]
-        public ActionResult Delete(int id)
+        public IActionResult Delete(int id)
         {
             var obj = _repository.GetAll().FirstOrDefault(e => e.Id == id);
             if (obj == null) return NotFound();
@@ -130,7 +145,7 @@ namespace ShipBuilding.Web.Controllers
 
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
-        public ActionResult DeleteConfirmed(int id)
+        public IActionResult DeleteConfirmed(int id)
         {
             var obj = _repository.GetAll().FirstOrDefault(e => e.Id == id);
             if (obj == null)
