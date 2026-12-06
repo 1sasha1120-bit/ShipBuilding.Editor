@@ -6,7 +6,7 @@ using static ShipBuilding.Settings.UiSettings;
 
 namespace ShipBuilding.Web.Models.DashboardModels
 {
-    public class DashboardModel
+    public record DashboardModel
     {
         [Display(Name = TypeOfShipsHeader)]
         public int TypesCount { get; init; }
