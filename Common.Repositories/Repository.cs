@@ -9,7 +9,7 @@ namespace Common.Repositories
     public class Repository<T> : IRepository<T>
             where T : class, IIdentifiable {
 
-        protected ICollection<T> Collection { get; } // internal
+        protected ICollection<T> Collection { get; }
 
         public Repository(ICollection<T> collection) {
             //
