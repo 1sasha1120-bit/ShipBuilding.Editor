@@ -9,13 +9,13 @@ using static ShipBuilding.Web.Resources.WebMessages;
 
 namespace ShipBuilding.Web.Controllers
 {
-    public class ShipsCrudController : Controller
+    public class ShipsController : Controller
     {
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
         private readonly IShipsRepository _repository;
 
-        public ShipsCrudController(IUnitOfWork unitOfWork, IMapper mapper)
+        public ShipsController(IUnitOfWork unitOfWork, IMapper mapper)
         {
             _unitOfWork = unitOfWork;
             _mapper = mapper;

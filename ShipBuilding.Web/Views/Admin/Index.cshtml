@@ -18,46 +18,46 @@
 
 <div class="admin-grid mb-4">
     <div class="admin-tile">
-        <a asp-controller="TypeOfShipsCrud" asp-action="Index" class="admin-tile-main">
+        <a asp-controller="TypeOfShips" asp-action="Index" class="admin-tile-main">
             <div class="admin-tile-icon"><i class="fa-solid fa-sitemap"></i></div>
             <div class="admin-tile-title">@TypeOfShipsHeader</div>
             <div class="admin-tile-sub">@TypeOfShipsDescription</div>
         </a>
         <div class="admin-tile-actions">
-            <action-button kind="Create" controller="TypeOfShipsCrud" class="btn-sm" />
+            <action-button kind="Create" controller="TypeOfShips" class="btn-sm" />
         </div>
     </div>
 
     <div class="admin-tile">
-        <a asp-controller="ShipyardsCrud" asp-action="Index" class="admin-tile-main">
+        <a asp-controller="Shipyards" asp-action="Index" class="admin-tile-main">
             <div class="admin-tile-icon"><i class="fa-solid fa-industry"></i></div>
             <div class="admin-tile-title">@ShipyardsHeader</div>
             <div class="admin-tile-sub">@ShipyardsDescription</div>
         </a>
         <div class="admin-tile-actions">
-            <action-button kind="Create" controller="ShipyardsCrud" class="btn-sm" />
+            <action-button kind="Create" controller="Shipyards" class="btn-sm" />
         </div>
     </div>
 
     <div class="admin-tile">
-        <a asp-controller="ShipProjectsCrud" asp-action="Index" class="admin-tile-main">
+        <a asp-controller="ShipProjects" asp-action="Index" class="admin-tile-main">
             <div class="admin-tile-icon"><i class="fa-solid fa-compass-drafting"></i></div>
             <div class="admin-tile-title">@ProjectsHeader</div>
             <div class="admin-tile-sub">@ProjectsDescription</div>
         </a>
         <div class="admin-tile-actions">
-            <action-button kind="Create" controller="ShipProjectsCrud" class="btn-sm" />
+            <action-button kind="Create" controller="ShipProjects" class="btn-sm" />
         </div>
     </div>
 
     <div class="admin-tile">
-        <a asp-controller="ShipsCrud" asp-action="Index" class="admin-tile-main">
+        <a asp-controller="Ships" asp-action="Index" class="admin-tile-main">
             <div class="admin-tile-icon"><i class="fa-solid fa-ship"></i></div>
             <div class="admin-tile-title">@ShipsHeader</div>
             <div class="admin-tile-sub">@ShipsDescription</div>
         </a>
         <div class="admin-tile-actions">
-            <action-button kind="Create" controller="ShipsCrud" class="btn-sm" />
+            <action-button kind="Create" controller="Ships" class="btn-sm" />
         </div>
     </div>
 </div>
