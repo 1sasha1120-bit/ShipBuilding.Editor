@@ -9,68 +9,70 @@ using static ShipBuilding.Settings.UiSettings;
 
 namespace ShipBuilding.Web.Services
 {
-    public static class DashboardBuilder
+    // Конкретний будівельник (GoF): рахує частини панелі зі знімка даних
+    public class DashboardBuilder : IDashboardBuilder
     {
-        public static DashboardModel Build(IUnitOfWork unitOfWork, IMapper mapper)
+        private readonly IMapper _mapper;
+        private readonly List<TypeOfShip> _types;
+        private readonly List<Shipyard> _shipyards;
+        private readonly List<ShipProject> _projects;
+        private readonly List<Ship> _ships;
+
+        private DashboardModel _model = new();
+
+        public DashboardBuilder(IUnitOfWork unitOfWork, IMapper mapper)
         {
-            // Знімок поточних даних, щоб усі обрахунки бачили той самий стан
-            var types = unitOfWork.TypeOfShipsRepository.GetAll().ToList();
-            var shipyards = unitOfWork.ShipyardsRepository.GetAll().ToList();
-            var projects = unitOfWork.ShipProjectsRepository.GetAll().ToList();
-            var ships = unitOfWork.ShipsRepository.GetAll().ToList();
-            bool hasSingleRoot = types.Count(t => t.Parent is null) == 1;
+            _mapper = mapper;
 
-            return new DashboardModel
+            // Знімок поточних даних, щоб усі кроки бачили той самий стан
+            _types = unitOfWork.TypeOfShipsRepository.GetAll().ToList();
+            _shipyards = unitOfWork.ShipyardsRepository.GetAll().ToList();
+            _projects = unitOfWork.ShipProjectsRepository.GetAll().ToList();
+            _ships = unitOfWork.ShipsRepository.GetAll().ToList();
+        }
+
+        public void BuildCounts()
+        {
+            _model = _model with
             {
-                TypesCount = types.Count,
-                ShipyardsCount = shipyards.Count,
-                ProjectsCount = projects.Count,
-                ShipsCount = ships.Count,
+                TypesCount = _types.Count,
+                ShipyardsCount = _shipyards.Count,
+                ProjectsCount = _projects.Count,
+                ShipsCount = _ships.Count
+            };
+        }
 
-                ShipsByStatus = ships
+        public void BuildShipsByStatus()
+        {
+            _model = _model with
+            {
+                ShipsByStatus = _ships
                     .GroupBy(e => e.Status)
                     .OrderBy(g => g.Key == ShipStatus.Unknown ? int.MaxValue : (int)g.Key)
                     .Select(g => new StatusShare
                     {
                         Status = g.Key,
                         Count = g.Count(),
-                        Percent = 100.0 * g.Count() / ships.Count
+                        Percent = 100.0 * g.Count() / _ships.Count
                     })
-                    .ToList(),
+                    .ToList()
+            };
+        }
 
-                Shipyards = shipyards
-                    .Select(y => new ShipyardSummary
-                    {
-                        Id = y.Id,
-                        Name = y.Name,
-                        CountryName = y.CountryName,
-                        ShipsCount = ships.Count(s => ReferenceEquals(s.Shipyard, y)),
-                        ProjectsCount = projects.Count(p => ReferenceEquals(p.Shipyard, y))
-                    })
-                    .OrderByDescending(y => y.ShipsCount)
-                    .ThenBy(y => y.Name)
-                    .Take(5)
-                    .ToList(),
+        public void BuildShipsByCategory()
+        {
+            bool hasSingleRoot = _types.Count(t => t.Parent is null) == 1;
 
-                LatestShips = mapper.Map<List<ShipBrowsingModel>>(ships
-                    .Where(e => e.LaunchDate.HasValue)
-                    .OrderByDescending(e => e.LaunchDate)
-                    .Take(5)),
-
-                Budget = GetBudgetSummary(projects, mapper),
-
-                ProjectsWithoutShips = mapper.Map<List<ShipProjectBrowsingModel>>(projects
-                    .Where(p => !ships.Any(s => s.Project?.Id == p.Id))
-                    .OrderBy(p => p.Name)),
-
-                ShipsByCategory = ships
+            _model = _model with
+            {
+                ShipsByCategory = _ships
                     .GroupBy(s => GetCategory(s.TypeOfShip, skipRoot: hasSingleRoot))
                     .Select(g => new CategoryShare
                     {
                         Id = g.Key?.Id,
                         Name = g.Key?.Name ?? WithoutTypeCaption,
                         Count = g.Count(),
-                        Percent = 100.0 * g.Count() / ships.Count
+                        Percent = 100.0 * g.Count() / _ships.Count
                     })
                     .OrderBy(c => c.Id is null)          // "Без типу" — в кінці
                     .ThenByDescending(c => c.Count)
@@ -79,20 +81,66 @@ namespace ShipBuilding.Web.Services
             };
         }
 
-        private static BudgetSummary? GetBudgetSummary(List<ShipProject> projects, IMapper mapper)
+        public void BuildBudget()
         {
-            var withBudget = projects.Where(p => p.Budget.HasValue).ToList();
-            if (withBudget.Count == 0) return null;
+            var withBudget = _projects.Where(p => p.Budget.HasValue).ToList();
+            if (withBudget.Count == 0) return;
 
             var mostExpensive = withBudget.MaxBy(p => p.Budget!.Value)!;
-            return new BudgetSummary
+            _model = _model with
             {
-                Total = withBudget.Sum(p => p.Budget!.Value),
-                Average = withBudget.Average(p => p.Budget!.Value),
-                ProjectsWithBudget = withBudget.Count,
-                MostExpensive = mapper.Map<ShipProjectBrowsingModel>(mostExpensive)
+                Budget = new BudgetSummary
+                {
+                    Total = withBudget.Sum(p => p.Budget!.Value),
+                    Average = withBudget.Average(p => p.Budget!.Value),
+                    ProjectsWithBudget = withBudget.Count,
+                    MostExpensive = _mapper.Map<ShipProjectBrowsingModel>(mostExpensive)
+                }
             };
         }
+
+        public void BuildTopShipyards(int count)
+        {
+            _model = _model with
+            {
+                Shipyards = _shipyards
+                    .Select(y => new ShipyardSummary
+                    {
+                        Id = y.Id,
+                        Name = y.Name,
+                        CountryName = y.CountryName,
+                        ShipsCount = _ships.Count(s => ReferenceEquals(s.Shipyard, y)),
+                        ProjectsCount = _projects.Count(p => ReferenceEquals(p.Shipyard, y))
+                    })
+                    .OrderByDescending(y => y.ShipsCount)
+                    .ThenBy(y => y.Name)
+                    .Take(count)
+                    .ToList()
+            };
+        }
+
+        public void BuildLatestShips(int count)
+        {
+            _model = _model with
+            {
+                LatestShips = _mapper.Map<List<ShipBrowsingModel>>(_ships
+                    .Where(e => e.LaunchDate.HasValue)
+                    .OrderByDescending(e => e.LaunchDate)
+                    .Take(count))
+            };
+        }
+
+        public void BuildProjectsWithoutShips()
+        {
+            _model = _model with
+            {
+                ProjectsWithoutShips = _mapper.Map<List<ShipProjectBrowsingModel>>(_projects
+                    .Where(p => !_ships.Any(s => s.Project?.Id == p.Id))
+                    .OrderBy(p => p.Name))
+            };
+        }
+
+        public DashboardModel GetResult() => _model;
 
         // Категорія — тип верхнього рівня; при єдиному корені — його безпосередній нащадок
         private static TypeOfShip? GetCategory(TypeOfShip? type, bool skipRoot)
