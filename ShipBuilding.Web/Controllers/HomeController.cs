@@ -22,7 +22,12 @@ namespace ShipBuilding.Web.Controllers
             _mapper = mapper;
         }
 
-        public IActionResult Index() => View(DashboardBuilder.Build(_unitOfWork, _mapper));
+        public IActionResult Index()
+        {
+            var builder = new DashboardBuilder(_unitOfWork, _mapper);
+            new DashboardDirector(builder).BuildFullDashboard();
+            return View(builder.GetResult());
+        }
 
         public IActionResult TypeOfShips()
         {
