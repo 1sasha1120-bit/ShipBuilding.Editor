@@ -14,14 +14,12 @@ namespace ShipBuilding.Web.Controllers
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
         private readonly ITypeOfShipsRepository _repository;
-        private readonly IEnumerable<TypeOfShip> _objects;
 
         public TypeOfShipsCrudController(IUnitOfWork unitOfWork, IMapper mapper)
         {
             _unitOfWork = unitOfWork;
             _mapper     = mapper;
             _repository = _unitOfWork.TypeOfShipsRepository;
-            _objects    = _repository.GetAll();
         }
 
         // ---------------------------------------------------------------------------
@@ -29,7 +27,7 @@ namespace ShipBuilding.Web.Controllers
         public IActionResult Index(TypeOfShipsFilter filter, bool? expand)
         {
             filter ??= new();
-            var data  = _mapper.Map<List<TypeOfShipBrowsingModel>>(_objects);
+            var data  = _mapper.Map<List<TypeOfShipBrowsingModel>>(_repository.GetAll());
             var model = new TypeOfShipSelectionModel(filter, data, expand);
             return View(model);
         }
@@ -56,7 +54,7 @@ namespace ShipBuilding.Web.Controllers
 
         [HttpGet]
         public IActionResult Create() =>
-            View(new TypeOfShipEditingModel { ParentSelectList = SelectListCreator.CreateParentSelectList(_objects) });
+            View(new TypeOfShipEditingModel { ParentSelectList = SelectListCreator.CreateParentSelectList(_repository.GetAll()) });
 
         [HttpPost]
         public IActionResult Create(TypeOfShipEditingModel model)
@@ -84,7 +82,7 @@ namespace ShipBuilding.Web.Controllers
                     }
                 }
             }
-            model.ParentSelectList = SelectListCreator.CreateParentSelectList(_objects, model.ParentName);
+            model.ParentSelectList = SelectListCreator.CreateParentSelectList(_repository.GetAll(), model.ParentName);
             return View(model);
         }
 
@@ -99,7 +97,7 @@ namespace ShipBuilding.Web.Controllers
                 if (obj == null) return NotFound();
 
                 var model = _mapper.Map<TypeOfShipEditingModel>(obj);
-                model.ParentSelectList = SelectListCreator.CreateParentSelectList(_objects, model.ParentName, id);
+                model.ParentSelectList = SelectListCreator.CreateParentSelectList(_repository.GetAll(), model.ParentName, id);
                 return View(model);
             }
             catch (KeyNotFoundException)
@@ -134,7 +132,7 @@ namespace ShipBuilding.Web.Controllers
                     }
                 }
             }
-            model.ParentSelectList = SelectListCreator.CreateParentSelectList(_objects, model.ParentName, excludeId: model.Id);
+            model.ParentSelectList = SelectListCreator.CreateParentSelectList(_repository.GetAll(), model.ParentName, excludeId: model.Id);
             return View(model);
         }
 
@@ -143,7 +141,7 @@ namespace ShipBuilding.Web.Controllers
         [HttpGet]
         public IActionResult Delete(int id)
         {
-            var obj = _objects.FirstOrDefault(e => e.Id == id);
+            var obj = _repository.GetAll().FirstOrDefault(e => e.Id == id);
             if (obj == null) return NotFound();
             return View(_mapper.Map<TypeOfShipEditingModel>(obj));
         }
@@ -152,7 +150,7 @@ namespace ShipBuilding.Web.Controllers
         [ValidateAntiForgeryToken]
         public IActionResult DeleteConfirmed(int id)
         {
-            var obj = _objects.FirstOrDefault(e => e.Id == id);
+            var obj = _repository.GetAll().FirstOrDefault(e => e.Id == id);
             if (obj == null)
             {
                 TempData["message"] = NotFoundMessage(TypeOfShipCaption, id);
