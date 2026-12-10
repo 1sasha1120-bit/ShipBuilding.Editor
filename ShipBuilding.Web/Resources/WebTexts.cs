@@ -28,6 +28,9 @@ namespace ShipBuilding.Web.Resources
         public const string ProjectsDescription = "Проєкти суден і бюджети";
         public const string ShipsDescription = "Реєстр суден";
 
+        // Сторінка «Про програму»
+        public const string AboutPageCaption = "Про програму";
+
         // Кнопки та посилання
         public const string CreateCaption = "Створити";
         public const string SaveCaption = "Зберегти";

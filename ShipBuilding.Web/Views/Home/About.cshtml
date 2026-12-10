@@ -1,0 +1,85 @@
+@using ShipBuilding.Types
+@{ ViewData["Title"] = AboutPageCaption; }
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/about.css" asp-append-version="true" />
+}
+
+<div class="d-flex align-items-center gap-3 mb-4">
+    <div>
+        <h1 class="mb-1">@AboutPageCaption</h1>
+        <p class="text-muted mb-0">@SubjectAreaTitle</p>
+    </div>
+    <a asp-action="Index" class="btn btn-outline-secondary btn-sm ms-auto">@BackToHomeCaption</a>
+</div>
+
+<div class="about-hero mb-5">
+    <div class="about-hero-icon"><i class="fa-solid fa-anchor" aria-hidden="true"></i></div>
+    <div>
+        <h2>Суднобудування</h2>
+        <p>
+            Галузь, що проєктує та будує судна — від буксирів і катерів до танкерів,
+            контейнеровозів і пасажирських лайнерів. Над кожним судном працюють конструкторські
+            бюро, верфі та сотні постачальників обладнання, а сам шлях від креслення до
+            виходу в море триває роками.
+        </p>
+    </div>
+</div>
+
+<h2 class="about-section-title">Шлях судна</h2>
+@* role="list": Safari прибирає семантику списку, якщо в нього list-style: none *@
+<ol class="about-steps list-unstyled mb-5" role="list">
+    <li class="about-step">
+        <div class="about-step-icon"><i class="fa-solid fa-compass-drafting" aria-hidden="true"></i></div>
+        <h3>Проєкт</h3>
+        <p>
+            Визначає призначення, розміри, конструкцію корпусу й вартість будівництва.
+            За одним проєктом часто будують цілу серію однотипних суден.
+        </p>
+    </li>
+
+    <li class="about-step">
+        <div class="about-step-icon"><i class="fa-solid fa-industry" aria-hidden="true"></i></div>
+        <h3>Будівництво на верфі</h3>
+        <p>
+            Судно збирають у доках і на стапелях суднобудівного заводу. Можливості верфі
+            визначаються кількістю доків і річною виробничою потужністю.
+        </p>
+    </li>
+
+    <li class="about-step">
+        <div class="about-step-icon"><i class="fa-solid fa-water" aria-hidden="true"></i></div>
+        <h3>Спуск на воду</h3>
+        <p>
+            Урочистий і ключовий момент будівництва. Після нього тривають добудова на плаву,
+            ходові випробування й передача судна замовнику.
+        </p>
+    </li>
+
+    <li class="about-step">
+        <div class="about-step-icon"><i class="fa-solid fa-ship" aria-hidden="true"></i></div>
+        <h3>Служба</h3>
+        <p>
+            Судно отримує номер IMO, який лишається за ним до кінця служби, а далі
+            змінює статуси аж до списання.
+        </p>
+        <div class="about-step-statuses">
+            <partial name="~/Views/Ships/_StatusBadge.cshtml" model="ShipStatus.InService" />
+            <partial name="~/Views/Ships/_StatusBadge.cshtml" model="ShipStatus.UnderRepair" />
+            <partial name="~/Views/Ships/_StatusBadge.cshtml" model="ShipStatus.InReserve" />
+            <partial name="~/Views/Ships/_StatusBadge.cshtml" model="ShipStatus.Decommissioned" />
+        </div>
+    </li>
+</ol>
+
+<h2 class="about-section-title">Які бувають судна</h2>
+<ul class="about-kinds list-unstyled mb-4" role="list">
+    <li class="about-kind"><i class="fa-solid fa-oil-well" aria-hidden="true"></i> Танкери</li>
+    <li class="about-kind"><i class="fa-solid fa-boxes-stacked" aria-hidden="true"></i> Контейнеровози</li>
+    <li class="about-kind"><i class="fa-solid fa-wheat-awn" aria-hidden="true"></i> Суховантажі</li>
+    <li class="about-kind"><i class="fa-solid fa-people-group" aria-hidden="true"></i> Пасажирські лайнери</li>
+    <li class="about-kind"><i class="fa-solid fa-fish" aria-hidden="true"></i> Рибальські судна</li>
+    <li class="about-kind"><i class="fa-solid fa-life-ring" aria-hidden="true"></i> Буксири й рятувальні</li>
+    <li class="about-kind"><i class="fa-solid fa-snowflake" aria-hidden="true"></i> Криголами</li>
+    <li class="about-kind"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Військові кораблі</li>
+</ul>

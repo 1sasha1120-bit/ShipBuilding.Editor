@@ -27,11 +27,29 @@
                 </button>
                 <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
                     <ul class="navbar-nav flex-grow-1">
+                        @{
+                            // Розділ поточної сторінки: «Про програму», решта Home — «Головна», інші контролери — адмін-панель
+                            string? controller = ViewContext.RouteData.Values["controller"]?.ToString();
+                            string? action = ViewContext.RouteData.Values["action"]?.ToString();
+                            bool isAbout = controller == "Home" && action == "About";
+                            bool isHome = controller == "Home" && !isAbout;
+                            bool isAdmin = controller != "Home";
+
+                            // "page" — саме сторінка пункту меню, "true" — сторінка всередині його розділу
+                            static string? Current(bool inSection, bool isExact) =>
+                                isExact ? "page" : inSection ? "true" : null;
+                        }
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">@HomePageCaption</a>
+                            <a class="nav-link text-dark @(isHome ? "active fw-semibold" : "")" aria-current="@Current(isHome, isHome && action == "Index")"
+                               asp-area="" asp-controller="Home" asp-action="Index">@HomePageCaption</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Admin" asp-action="Index">@AdminPanelCaption</a>
+                            <a class="nav-link text-dark @(isAdmin ? "active fw-semibold" : "")" aria-current="@Current(isAdmin, controller == "Admin")"
+                               asp-area="" asp-controller="Admin" asp-action="Index">@AdminPanelCaption</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark @(isAbout ? "active fw-semibold" : "")" aria-current="@Current(isAbout, isAbout)"
+                               asp-area="" asp-controller="Home" asp-action="About">@AboutPageCaption</a>
                         </li>
                     </ul>
                 </div>

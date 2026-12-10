@@ -2,4 +2,5 @@
 @using ShipBuilding.Types.Extensions
 @model ShipStatus
 
-<span class="badge bg-@Model.GetBootstrapColor() text-@Model.GetBootstrapTextColor() fs-6">@Model.GetDisplayName()</span>
+@* text-bg-* сам підбирає контрастний колір тексту (на жовтому — темний) *@
+<span class="badge text-bg-@Model.GetBootstrapColor() fs-6">@Model.GetDisplayName()</span>

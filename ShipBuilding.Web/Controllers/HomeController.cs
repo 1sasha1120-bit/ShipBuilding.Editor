@@ -61,6 +61,11 @@ namespace ShipBuilding.Web.Controllers
             return View(model);
         }
 
+        public IActionResult About()
+        {
+            return View();
+        }
+
         // Сторінка необроблених помилок поза режимом розробки (див. UseExceptionHandler у Program.cs)
         [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
         public IActionResult Error()
