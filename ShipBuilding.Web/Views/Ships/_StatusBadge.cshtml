@@ -1,0 +1,5 @@
+@using ShipBuilding.Types
+@using ShipBuilding.Types.Extensions
+@model ShipStatus
+
+<span class="badge bg-@Model.GetBootstrapColor() text-@Model.GetBootstrapTextColor() fs-6">@Model.GetDisplayName()</span>

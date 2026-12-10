@@ -1,4 +1,3 @@
-@using ShipBuilding.Types.Extensions;
 @model ShipEditingModel
 @{ ViewData["Title"] = Model.Name; }
 
@@ -31,14 +30,7 @@
 
             <div class="detail-label">@StatusCaption</div>
             <div class="detail-value">
-                @{
-                    var statusColors = new Dictionary<int, string> {
-                        {1,"success"},{2,"warning"},{3,"secondary"},{4,"danger"},{0,"light"}
-                    };
-                    int sVal = (int)Model.Status;
-                    string sColor = statusColors.ContainsKey(sVal) ? statusColors[sVal] : "secondary";
-                }
-                <span class="badge bg-@sColor text-@(sColor == "light" ? "dark" : "white") fs-6">@Model.Status.GetDisplayName()</span>
+                <partial name="_StatusBadge" model="Model.Status" />
             </div>
 
             <div class="detail-label">@HeightCaption</div>

@@ -1,9 +1,6 @@
 @model List<ShipProjectBrowsingModel>
 @{
     ViewData["Title"] = ProjectsHeader;
-
-    static string Money(decimal value) =>
-        value.ToString("C0", System.Globalization.CultureInfo.GetCultureInfo("en-US"));
 }
 
 @section Styles {
@@ -41,7 +38,7 @@
                             else { <span class="text-muted">@EmptyValue</span> }
                         </td>
                         <td>@(item.ShipyardName ?? EmptyValue)</td>
-                        <td class="text-end text-nowrap">@(item.Budget.HasValue ? Money(item.Budget.Value) : EmptyValue)</td>
+                        <td class="text-end text-nowrap">@item.Budget.ToMoney()</td>
                         <td class="text-muted small">@(item.Description ?? EmptyValue)</td>
                     </tr>
                 }

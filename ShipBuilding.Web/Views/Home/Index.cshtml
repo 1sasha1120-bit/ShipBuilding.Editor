@@ -3,18 +3,6 @@
 @model DashboardModel
 @{
     ViewData["Title"] = HomePageCaption;
-
-    static string StatusColor(ShipStatus status) => status switch
-    {
-        ShipStatus.InService      => "success",
-        ShipStatus.UnderRepair    => "warning",
-        ShipStatus.InReserve      => "secondary",
-        ShipStatus.Decommissioned => "danger",
-        _                         => "light"
-    };
-
-    static string Money(decimal value) =>
-        value.ToString("C0", System.Globalization.CultureInfo.GetCultureInfo("en-US"));
 }
 
 @section Styles {
@@ -77,7 +65,7 @@
             <div class="progress dash-status-bar mb-3">
                 @foreach (var s in Model.ShipsByStatus)
                 {
-                    <div class="progress-bar bg-@StatusColor(s.Status)"
+                    <div class="progress-bar bg-@s.Status.GetBootstrapColor()"
                          style="width:@s.Percent.ToString("F1", System.Globalization.CultureInfo.InvariantCulture)%"
                          title="@s.Status.GetDisplayName(): @s.Count"></div>
                 }
@@ -86,7 +74,7 @@
                 @foreach (var s in Model.ShipsByStatus)
                 {
                     <div class="dash-status-item">
-                        <span class="dash-dot bg-@StatusColor(s.Status)"></span>
+                        <span class="dash-dot bg-@s.Status.GetBootstrapColor()"></span>
                         <span>@s.Status.GetDisplayName()</span>
                         <strong>@s.Count</strong>
                         <span class="text-muted">(@s.Percent.ToString("F0")%)</span>
@@ -147,11 +135,11 @@
             {
                 <div class="dash-kpis">
                     <div>
-                        <div class="dash-kpi-value">@Money(Model.Budget.Total)</div>
+                        <div class="dash-kpi-value">@Model.Budget.Total.ToMoney()</div>
                         <div class="dash-stat-label">@Html.DisplayNameFor(m => m.Budget!.Total)</div>
                     </div>
                     <div>
-                        <div class="dash-kpi-value">@Money(Model.Budget.Average)</div>
+                        <div class="dash-kpi-value">@Model.Budget.Average.ToMoney()</div>
                         <div class="dash-stat-label">@Html.DisplayNameFor(m => m.Budget!.Average)</div>
                     </div>
                     <div>
@@ -169,7 +157,7 @@
                             {
                                 <span class="field-badge">@top.ProjectCode</span>
                             }
-                            <span class="ms-auto fw-bold">@Money(top.Budget ?? 0)</span>
+                            <span class="ms-auto fw-bold">@((top.Budget ?? 0).ToMoney())</span>
                         </div>
                         <div class="text-muted small">@(top.ShipyardName ?? EmptyValue)</div>
                     </div>
@@ -271,7 +259,7 @@
                             else { <span class="text-muted">@EmptyValue</span> }
                         </td>
                         <td>@(p.ShipyardName ?? EmptyValue)</td>
-                        <td class="text-end">@(p.Budget.HasValue ? Money(p.Budget.Value) : EmptyValue)</td>
+                        <td class="text-end">@p.Budget.ToMoney()</td>
                     </tr>
                 }
                 @if (Model.ProjectsWithoutShips.Count == 0)

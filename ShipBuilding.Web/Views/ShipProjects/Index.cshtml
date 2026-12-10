@@ -44,7 +44,7 @@
                             else { <span class="text-muted">@EmptyValue</span> }
                         </td>
                         <td>@(item.ShipyardName ?? EmptyValue)</td>
-                        <td>@item.Budget?.ToString("C", new System.Globalization.CultureInfo("en-US"))</td>
+                        <td>@item.Budget.ToMoney()</td>
                         <td>
                             <partial name="_RowActions" model="item.Id" />
                         </td>

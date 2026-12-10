@@ -1,4 +1,3 @@
-@using System.Globalization
 @model ShipProjectEditingModel
 @{ ViewData["Title"] = Model.Name; }
 
@@ -30,7 +29,7 @@
             <div class="detail-value">@(Model.ShipyardName ?? EmptyValue)</div>
 
             <div class="detail-label">@BudgetCaption</div>
-            <div class="detail-value">@Model.Budget?.ToString("C", new CultureInfo("en-US"))</div>
+            <div class="detail-value">@Model.Budget.ToMoney()</div>
 
             <div class="detail-label">@DescriptionCaption</div>
             <div class="detail-value text-pre-wrap">@(string.IsNullOrWhiteSpace(Model.Description) ? EmptyValue : Model.Description)</div>
